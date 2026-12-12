@@ -30,10 +30,10 @@ export function HeroStats() {
   return () => { observer.disconnect(); cancelAnimationFrame(frame); };
  }, []);
  return <div className="vh-stat-strip" ref={strip} aria-label="Vista Hub at a glance"><div className="vh-stat-strip-inner">
-  <div className="vh-stat"><strong aria-label="42 commercial units"><span data-vh-count="42" aria-hidden="true">42</span></strong><span>Commercial units</span></div>
+  <div className="vh-stat"><strong aria-label="49 commercial units"><span data-vh-count="49" aria-hidden="true">49</span></strong><span>Commercial units</span></div>
   <div className="vh-stat"><strong>4–5 m</strong><span>Ceiling heights</span></div>
-  <div className="vh-stat"><strong aria-label="20 plus exclusive amenities"><span data-vh-count="20" aria-hidden="true">20</span><span aria-hidden="true">+</span></strong><span>Exclusive Amenities</span></div>
-  <div className="vh-stat"><strong aria-label="9 boutique retail spaces"><span data-vh-count="9" aria-hidden="true">9</span></strong><span>Boutique Retail Spaces</span></div>
+  <div className="vh-stat"><strong aria-label="20 plus business and lifestyle amenities"><span data-vh-count="20" aria-hidden="true">20</span><span aria-hidden="true">+</span></strong><span>Business &amp; Lifestyle Amenities</span></div>
+  <div className="vh-stat"><strong aria-label="9 premium retail spaces"><span data-vh-count="9" aria-hidden="true">9</span></strong><span>Premium Retail Spaces</span></div>
  </div></div>;
 }
 

@@ -2,7 +2,7 @@ import {Eyebrow, Photo} from './ui';
 
 const highlights = [
  'Strategically positioned in the heart of Majan',
- 'Close to landscaped green spaces',
+ '4 Minutes from Al Barari',
  'Established residential communities nearby',
  'Connected to Dubai’s wider business landscape',
 ];

@@ -1,4 +1,4 @@
-.vh-site-footer{position:relative;isolation:isolate;background:#111d2d;color:#aeb8c4;overflow:hidden}
+.vh-site-footer{position:relative;isolation:isolate;background:var(--vh-navy);color:#aeb8c4;overflow:hidden}
 /* Small fixed squares with ten transform-only pale light trails. No canvas or runtime loop. */
 .vh-site-footer:before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(90deg,#f4f0e809 1px,transparent 1px),linear-gradient(#f4f0e809 1px,transparent 1px);background-size:24px 24px}
 .vh-footer-laser-grid{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;opacity:.42}
@@ -15,10 +15,15 @@
 @keyframes vh-footer-laser-up{0%{transform:translateY(0);opacity:0}12%,75%{opacity:1}100%{transform:translateY(-760px);opacity:0}}
 @keyframes vh-footer-laser-across{0%{transform:translateX(0);opacity:0}12%,80%{opacity:1}100%{transform:translateX(100vw);opacity:0}}
 @media(prefers-reduced-motion:reduce){.vh-footer-laser-grid{display:none}}
-.vh-site-footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:80px;padding-block:48px 42px}
-.vh-site-footer-brand{display:block;width:180px;max-width:100%}
+.vh-site-footer-grid{display:grid;grid-template-columns:minmax(0,2.4fr) repeat(2,minmax(0,1fr));gap:60px;padding-block:48px 42px}
+.vh-site-footer-brand{display:block;width:210px;max-width:100%}
+.vh-site-footer-brand img{display:block;width:100%;height:auto}
+.vh-site-footer-socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.vh-site-footer-socials>a{display:grid;place-items:center;width:34px;height:34px;border:1px solid #f4f3ee55;border-radius:50%;color:#f4f3ee;transition:color .2s,border-color .2s}
+.vh-site-footer-socials>a:hover{border-color:#d4b17a}
+.vh-site-footer-socials svg{width:16px;height:16px}
 
-.vh-site-footer-about>p{font-size:13px;line-height:var(--vh-paragraph-leading,1.8);margin:20px 0 17px;max-width:330px}
+.vh-site-footer-about>p{font-size:13px;line-height:var(--vh-paragraph-leading,1.8);margin:20px 0 17px;max-width:600px}
 .vh-site-footer-contact{display:flex;flex-direction:column;gap:12px}
 .vh-site-footer-contact>a{display:flex;align-items:center;gap:11px;font-size:12px;line-height:1.6;color:#e1e5eb}
 .vh-site-footer-contact svg{width:17px;height:19px;flex-shrink:0;color:#a5afbd}
