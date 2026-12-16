@@ -41,7 +41,7 @@ test("pin selection follows the visible area", async ({ page }) => {
 test("hero entrance, roof and section typography across screen sizes", async ({page}) => {
   await page.goto("/");
   await page.evaluate(()=>document.fonts.ready);
-  for (const [width,height] of [[320,568],[360,640],[390,844],[412,915],[568,320],[667,375],[844,390],[932,430],[650,850],[720,720],[768,1024],[820,1180],[900,901],[901,900],[1001,680],[1024,768],[1100,700],[1200,800],[1280,720],[1366,768],[1440,900],[1500,960],[1806,800],[1920,860],[1920,1080],[2560,1080],[2560,1440],[3440,1440],[1024,510],[1280,600],[1920,720],[3840,1080]]) {
+  for (const [width,height] of [[320,568],[360,640],[390,844],[412,915],[568,320],[667,375],[844,390],[932,430],[650,850],[720,720],[768,1024],[820,1180],[900,901],[901,900],[1001,680],[1024,768],[1100,700],[1200,800],[1280,720],[1366,768],[1440,900],[1500,960],[1806,800],[1908,898],[1920,860],[1920,1080],[2560,1080],[2560,1440],[3440,1440],[1024,510],[1280,600],[1920,720],[3840,1080]]) {
     await page.setViewportSize({width,height});
     const result = await page.evaluate(() => {
       const rect = (selector:string) => document.querySelector(selector)!.getBoundingClientRect();
@@ -49,12 +49,22 @@ test("hero entrance, roof and section typography across screen sizes", async ({p
       const actions = rect(".vh-actions");
       const word = rect(".vh-title");
       const photo = rect(".vh-photo img");
+      const scenery = document.querySelector(".vh-photo")!;
+      const proportions = Math.abs(photo.width - photo.height * 2000 / 1082) < 1 &&
+        ["::before", "::after"].every(side => {
+          const style = getComputedStyle(scenery, side);
+          if (style.content === "none") return innerWidth <= photo.width + 1;
+          // Browsers may omit the default auto height in computed styles.
+          const [width, height = "auto"] = style.backgroundSize.split(" ");
+          return width.endsWith("%") && height === "auto";
+        });
       const roof = photo.top + .052 * photo.height;
       // The entrance meets the pavement at y=890 in the 2000x1082 photo.
       const entrance = photo.top + (890 / 1082) * photo.height;
       const rows = [...document.querySelectorAll(".vh-stops button")];
       return {
         overflow: document.body.scrollWidth > innerWidth,
+        proportions,
         hero: rect(".vh-header").bottom < word.top && word.top < roof && word.bottom > roof &&
           entrance < headline.top && actions.top >= headline.bottom && actions.bottom <= innerHeight + 1 &&
           rect(".vh-stats").bottom <= headline.top,
@@ -62,6 +72,6 @@ test("hero entrance, roof and section typography across screen sizes", async ({p
         titles: [...document.querySelectorAll("main h2")].every(el=>getComputedStyle(el).fontSize==="40px")
       };
     });
-    expect(result, width+"x"+height).toEqual({overflow:false, hero:true, stops:true, titles:true});
+    expect(result, width+"x"+height).toEqual({overflow:false, proportions:true, hero:true, stops:true, titles:true});
   }
 });

@@ -49,38 +49,69 @@
   height: 100%;
   display: block;
 }
-/* Keep the tower at its natural aspect ratio. Extend only the scenery
-   outside the central 32%-76% slice, blending the joins over 5px. */
+/* The roof mask follows the original photo. On wider screens crop the
+   scenery at its native aspect ratio, then fade into navy beyond 1.68x. */
 @media (aspect-ratio > 1/1) {
+  .vh-view {
+    background:
+      linear-gradient(transparent 12%, #05193148 44%, #041327 81%),
+      linear-gradient(110deg, #173452, #285a86 55%, #05436d);
+  }
+  .vh-depth { translate: calc(-1 * var(--vh-shift)) 0; }
   .vh-photo {
-    left: calc(-.6 * var(--vh-extra));
-    right: calc(-.4 * var(--vh-extra));
+    --vh-extension: min(var(--vh-extra), .68 * var(--vh-photo-width));
+    --vh-edge: clamp(0px, 2 * (var(--vh-extra) - var(--vh-extension)), .16 * var(--vh-photo-width));
+    left: calc(-.6 * var(--vh-extension));
+    right: calc(-.4 * var(--vh-extension));
+    isolation: isolate;
+    background:
+      linear-gradient(transparent 10%, #98bbde30 40%, #f8dab1 80%),
+      linear-gradient(90deg, #496c92, #6994c0 24%, #1369a6 60%, #044d7e);
+    mask-image:
+      linear-gradient(transparent, black 15%, black 87%, transparent),
+      linear-gradient(90deg, transparent, black var(--vh-edge), black calc(100% - var(--vh-edge)), transparent);
+    mask-composite: intersect;
   }
   .vh-photo img {
     width: var(--vh-photo-width);
-    margin-left: calc(.6 * var(--vh-extra));
+    margin-left: calc(.6 * var(--vh-extension));
+    mask-image: linear-gradient(90deg, transparent 4%, black 17% 83%, transparent 95%);
   }
+  /* Each side shows a fraction of the same WebP. Height must stay auto.
+     Blend the sky and foliage at the joins, keeping the centre untouched. */
   .vh-photo::before, .vh-photo::after {
+    content: "";
     position: absolute;
+    z-index: 1;
     top: 0;
     height: 100%;
-    content: "";
-    background: url("/hero/vista-hub.webp") no-repeat;
+    background-image: url("/hero/vista-hub.webp");
+    background-repeat: no-repeat;
+    background-size: calc(100% / var(--vh-slice)) auto;
+    mask-composite: intersect, intersect, add;
   }
   .vh-photo::before {
+    --vh-slice: .32;
     left: 0;
-    width: calc(var(--vh-photo-width) * .32 + .6 * var(--vh-extra));
-    background-size: 312.5% 100%;
-    mask-image: linear-gradient(to left, transparent, black 5px);
+    width: calc(var(--vh-photo-width) * var(--vh-slice) + .6 * var(--vh-extension));
+    background-position: left 75%;
+    mask-image:
+      linear-gradient(75deg, black 78%, transparent 92%),
+      linear-gradient(to left, transparent, black 5%),
+      radial-gradient(ellipse 83% 75% at 32% 87%, black 68%, transparent),
+      linear-gradient(transparent 49%, black 68%);
   }
   .vh-photo::after {
+    --vh-slice: .24;
     right: 0;
-    width: calc(var(--vh-photo-width) * .24 + .4 * var(--vh-extra));
-    background-position: right;
-    background-size: 416.66667% 100%;
-    mask-image: linear-gradient(to right, transparent, black 5px);
+    width: calc(var(--vh-photo-width) * var(--vh-slice) + .4 * var(--vh-extension));
+    background-position: right 83%;
+    mask-image:
+      linear-gradient(105deg, transparent 8%, black 18%),
+      linear-gradient(to right, transparent, black 4%),
+      radial-gradient(ellipse 90% 80% at 75% 92%, black 60%, transparent 90%),
+      linear-gradient(transparent 35%, black 51%);
   }
-  .vh-depth { translate: calc(-1 * var(--vh-shift)) 0; }
 }
 .vh-scene::after {
   content: "";
