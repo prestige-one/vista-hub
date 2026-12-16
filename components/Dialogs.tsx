@@ -20,15 +20,6 @@ const panels = {
       <p>Speak with the Prestige One team about Grade A offices at Vista Hub in Majan, Dubai.</p>
       <a className="vh-enquire" href="tel:80077378443">Call 800 PRESTIGE</a>
     </>
-  },
-  menu: {
-    title: "Menu",
-    body: <nav className="vh-mobile-nav" aria-label="Vista Hub">
-      <a href="#vh-location">Location</a>
-      <button type="button" data-vh-panel="offices">Offices</button>
-      <a href="#vh-amenities">Amenities</a>
-      <button type="button" data-vh-panel="contact">Contact</button>
-    </nav>
   }
 };
 

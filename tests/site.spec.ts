@@ -41,6 +41,40 @@ test("static hero, dialogs and navigation", async ({page}) => {
   expect(missing).toBe(0);
 });
 
+test("mobile menu opens below the header and closes on navigation or dismissal", async ({page}) => {
+  await page.setViewportSize({width: 390, height: 844});
+  const trigger = page.getByRole("button", {name:"Menu", exact:true});
+  const nav = page.locator(".vh-mobile-nav");
+  await trigger.click();
+  await expect(trigger).toHaveAttribute("aria-expanded", "true");
+  await expect(nav).toBeVisible();
+  await expect(page.locator(".vh-dialog")).toBeHidden();
+  const header = (await page.locator(".vh-header").boundingBox())!;
+  const menu = (await nav.boundingBox())!;
+  expect(menu.y - header.y - header.height).toBeCloseTo(7);
+  expect(menu.x + menu.width).toBeCloseTo(header.x + header.width);
+  await page.keyboard.press("Tab");
+  await expect(nav.getByText("Location")).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(trigger).toBeFocused();
+  await expect(nav).toBeHidden();
+  await trigger.click();
+  await page.mouse.click(15, 400);
+  await expect(nav).toBeHidden();
+  for (const name of ["Offices", "Contact"]) {
+    await trigger.click();
+    await nav.getByText(name).click();
+    await expect(nav).toBeHidden();
+    await expect(page.locator(".vh-dialog")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(trigger).toBeFocused();
+  }
+  await trigger.click();
+  await page.setViewportSize({width: 1280, height: 720});
+  await expect(page.locator(".vh-menu")).toHaveAttribute("aria-expanded", "false");
+  await expect(page.locator(".vh-nav")).toBeVisible();
+});
+
 test("accordion keyboard, gallery sync and all ten amenities", async ({page}) => {
   await visit(page,".vh-standard");
   await page.waitForFunction(() => !!document.querySelector<HTMLElement>(".vh-standard")?.style.getPropertyValue("--vh-copy-height"));

@@ -1,3 +1,15 @@
+import MobileMenu from "./MobileMenu";
+
+function NavigationLinks() {
+  return (
+    <>
+      <a href="#vh-location">Location</a>
+      <button type="button" data-vh-panel="offices" aria-haspopup="dialog">Offices</button>
+      <a href="#vh-amenities">Amenities</a>
+    </>
+  );
+}
+
 export default function Hero() {
   return (
     <section className="vh-hero" aria-label="Vista Hub" id="vh-home">
@@ -13,11 +25,7 @@ export default function Hero() {
       </div>
       <header className="vh-header">
         <a className="vh-logo" href="#vh-home">Vista Hub</a>
-        <nav className="vh-nav" aria-label="Main navigation">
-          <a href="#vh-location">Location</a>
-          <button type="button" data-vh-panel="offices">Offices</button>
-          <a href="#vh-amenities">Amenities</a>
-        </nav>
+        <nav className="vh-nav" aria-label="Main navigation"><NavigationLinks /></nav>
         <button type="button" className="vh-contact" data-vh-panel="contact" aria-haspopup="dialog">
           Contact
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
@@ -27,7 +35,7 @@ export default function Hero() {
         <a className="vh-header-whatsapp" href="https://wa.me/971523412936" target="_blank" rel="noopener noreferrer" aria-label="Contact us on WhatsApp">
           <img src="/hero/whatsapp.svg" alt="" width="26" height="26" />
         </a>
-        <button type="button" className="vh-menu" data-vh-panel="menu">Menu</button>
+        <MobileMenu><NavigationLinks /></MobileMenu>
       </header>
       <dl className="vh-stats">
         <div><dt>Commercial units</dt><dd data-vh-value="49">49</dd></div>
