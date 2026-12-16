@@ -101,7 +101,7 @@
 }
 .vh-depth {
   position: absolute;
-  top: -5.8cqh;
+  top: calc(-5.8cqh + .5 * var(--vh-title-trim, 0px));
   right: calc(50% - 45vw);
   opacity: var(--vh-title-opacity, 1);
   transform: translateY(var(--vh-title-shift, 0px));
@@ -111,15 +111,6 @@
   letter-spacing: -.053em;
   padding-right: .055em;
   white-space: nowrap;
-}
-/* Scale around the wordmark's centre so the roof still crosses the H. */
-@media (min-width: 1280px) and (aspect-ratio > 1/1) {
-  .vh-depth {
-    --vh-title-trim: clamp(0px, 7.25vw - 92.8px, 2.5vw);
-    top: calc(-5.8cqh + .5 * var(--vh-title-trim));
-    right: calc(50% - 45vw + 2.4 * var(--vh-title-trim));
-  }
-  .vh-title { font-size: calc(16.25vw - var(--vh-title-trim)); }
 }
 .vh-header, .vh-stats { position: absolute; left: var(--vh-inset); }
 .vh-header, .vh-actions {
@@ -354,6 +345,14 @@
   .vh-stats dt { font-size: .56rem; }
   .vh-actions p { width: 56%; font-size: .68rem; }
   .vh-actions .vh-enquire { min-height: 40px; font-size: .75rem; padding: .85em 1.25em; }
+}
+/* Keep the desktop wordmark size and alignment across landscape ratios. */
+@media (min-width: 1280px) and (aspect-ratio > 1/1) {
+  .vh-depth {
+    --vh-title-trim: clamp(0px, 7.25vw - 92.8px, 2.5vw);
+    right: calc(50% - 43vw + 2.4 * var(--vh-title-trim));
+  }
+  .vh-title { font-size: min(11.75vw, 29svh); }
 }
 @media (max-width: 365px) {
   .vh-logo { font-size: 14px; letter-spacing: .18em; }

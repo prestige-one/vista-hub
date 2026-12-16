@@ -9,7 +9,7 @@ export default function Standard() {
       <div className="vh-standard-gallery" data-vh-reveal="120" role="group" aria-label="Vista Hub feature gallery">
         <img src="/standard/exterior.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Vista Hub’s glass façade illuminated at sunset" draggable="false" aria-hidden="false" />
         <img data-vh-feature-src="/standard/lounge.webp" width="1280" height="906" loading="lazy" decoding="async" alt="Sunlit business lounge with full-height glazing and a timber ceiling" draggable="false" aria-hidden="true" />
-        <img data-vh-feature-src="/standard/meeting.webp" width="1280" height="1280" loading="lazy" decoding="async" alt="Executive meeting room with a round table and built-in shelving" draggable="false" aria-hidden="true" />
+        <img data-vh-feature-src="/standard/executive-office.webp" width="1667" height="943" loading="lazy" decoding="async" alt="Executive office with a central desk, lounge seating and floor-to-ceiling windows" draggable="false" aria-hidden="true" />
         <div className="vh-standard-progress" aria-hidden="true"><span></span></div>
       </div>
       <div className="vh-standard-features" data-vh-reveal="160">

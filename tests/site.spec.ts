@@ -50,7 +50,7 @@ test("accordion keyboard, gallery sync and all ten amenities", async ({page}) =>
   await expect(page.locator('.vh-standard img[aria-hidden="false"]')).toHaveAttribute("src","/standard/lounge.webp");
   await page.keyboard.press("ArrowDown");
   await expect(items.nth(2)).toBeFocused();
-  await expect(page.locator('.vh-standard img[aria-hidden="false"]')).toHaveAttribute("src","/standard/meeting.webp");
+  await expect(page.locator('.vh-standard img[aria-hidden="false"]')).toHaveAttribute("src","/standard/executive-office.webp");
   await visit(page,".vh-amenities");
   await page.waitForFunction(()=> document.querySelector<HTMLElement>(".vh-motion-progress span")?.style.width);
   const names = new Set();
