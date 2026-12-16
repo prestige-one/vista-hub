@@ -1,6 +1,7 @@
 import { initCredits } from './map-credits';
 import { listeners } from './events';
 
+import { createRouteTrace } from './route-trace';
 import { vhMapCamera } from './map-camera';
 import destinations from '../lib/destinations.json';
 import roads from './roads.json';
@@ -51,7 +52,7 @@ export default function initRoutes(root, signal) {
     label.textContent = data.name;
     marker.append(label);
     markers.append(marker);
-    return { ...data, road: path, photo: '/location/photos/' + data.photo + '.webp', length, marker, label,
+    return { ...data, road: path, photo: '/location/photos/' + data.photo + '.webp', marker, label,
       end: road.getPointAtLength(length), bounds: road.getBBox() };
   });
   const start = road.getPointAtLength(0);
@@ -69,6 +70,7 @@ export default function initRoutes(root, signal) {
   let previewIndex = -1;
   let lastScale;
   let panelWidth, right, bottom, fixed, originSize, cardSize, stroke;
+  let trace;
   let samples = [];
   let arrivalFrame, userPanned = false, viewportTimer;
   const camera = vhMapCamera(map, world, layoutMap, on);
@@ -356,6 +358,7 @@ export default function initRoutes(root, signal) {
     active = -1;
     elapsed = 0;
     manual = false;
+    trace = null;
     samples = [];
     overview.setAttribute('aria-pressed', 'true');
     stops.querySelector('[aria-pressed="true"]')?.setAttribute('aria-pressed', 'false');
@@ -389,15 +392,14 @@ export default function initRoutes(root, signal) {
     const route = routes[index];
     overview.setAttribute('aria-pressed', 'false');
     frameRoad(route);
-    road.setAttribute('d', route.road);
-    road.style.strokeDasharray = route.length;
+    trace = createRouteTrace(route.road);
     arrival.hidden = false;
     fillCard(route);
     markers.querySelector('.vh-current')?.classList.remove('vh-current');
     route.marker.classList.add('vh-current');
     stops.querySelector('[aria-pressed="true"]')?.setAttribute('aria-pressed', 'false');
     stops.children[index].setAttribute('aria-pressed', 'true');
-    samples = Array.from({length: 60}, (_, i) => road.getPointAtLength(route.length*i/60));
+    samples = Array.from({length: 60}, (_, i) => trace.pointAt(i/60));
     focusRoute(true);
     renderRoute();
   }
@@ -413,15 +415,13 @@ export default function initRoutes(root, signal) {
 
   const leadTime = 600;
   function renderRoute() {
-    const route = routes[active];
     const progress = clamp((elapsed-leadTime)/drawTime,0,1);
-    const drawn = route.length * (.5 - .5 * Math.cos(Math.PI * progress));
+    const tip = trace.draw(road, .5 - .5 * Math.cos(Math.PI * progress));
     const fade = manual ? 1 : clamp((cycle - elapsed) / 550,0,1);
     const reveal = clamp((elapsed - leadTime - drawTime) / 320,0,1);
-    road.style.strokeDashoffset = route.length - drawn;
     road.style.opacity = progress === 0 ? 0 : fade;
     head.style.opacity = progress === 0 ? 0 : 1 - reveal;
-    if (progress > 0 && reveal < 1) move(head, camera.project(road.getPointAtLength(drawn)));
+    if (progress > 0 && reveal < 1) move(head, camera.project(tip));
     arrival.style.opacity = fade * reveal;
     map.classList.toggle('vh-arrived', !arrival.hidden && fade*reveal >= .5);
     timer.style.strokeDashoffset = manual ? 1 : 1 - elapsed / cycle;
