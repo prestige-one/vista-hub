@@ -1,0 +1,28 @@
+.vh-text-shimmer, .vh-char-word { display: inline-block; white-space: nowrap; }
+.vh-char-word > span { display: inline-block; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .vh-char-slide[data-vh-ready][data-vh-phase="idle"] { opacity: 0; }
+  .vh-char-word > span { animation: vh-char-slide-in .3s ease-out both; }
+
+  @supports (background-clip: text) or (-webkit-background-clip: text) {
+    .vh-char-slide[data-vh-phase="complete"] .vh-text-shimmer {
+      background: linear-gradient(110deg, currentColor 35%, #4473bd 44%, #82b4ef 50%, #4473bd 56%, currentColor 65%);
+      background-size: 250% 100%;
+      background-position: 200% 0;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: vh-text-shimmer 4.5s ease-in-out infinite paused;
+    }
+    .vh-char-slide[data-vh-visible] .vh-text-shimmer { animation-play-state: running; }
+  }
+}
+@keyframes vh-char-slide-in {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes vh-text-shimmer {
+  0%, 15% { background-position: 200% 0; }
+  85%, 100% { background-position: -200% 0; }
+}

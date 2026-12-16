@@ -1,5 +1,0 @@
-/* Shared typography for section titles; hero and slider captions retain their own scales. */
-:root{--vh-section-title-size:clamp(25px,2.8vw,32px)}
-.vh-section h2[id],.vh-intro h2,.vh-connectivity-heading h2,.vh-space-content h2{font-size:var(--vh-section-title-size);font-weight:500;color:var(--vh-section-title-color,var(--vh-ink));text-transform:uppercase;letter-spacing:-1px;line-height:1.2}
-.vh-intro h2{line-height:1.4}
-@media(max-width:760px){.vh-section h2[id],.vh-intro h2{letter-spacing:-.7px}}

@@ -1,0 +1,60 @@
+import { expect, test } from "@playwright/test";
+import { countries } from "../lib/countries";
+
+test("the dial picker lists every flag and supports mobile, search and keyboard selection", async ({ page }) => {
+  await page.setViewportSize({width: 390, height: 844});
+  await page.goto("/#vh-enquiry");
+  const button = page.locator(".vh-dial");
+  const picker = page.locator(".vh-country-menu");
+  await button.click();
+  const search = picker.getByRole("combobox");
+  await expect(search).toBeFocused();
+  await expect(picker.getByRole("option")).toHaveCount(countries.length);
+  const flags = picker.locator("img");
+  expect(await flags.evaluateAll(nodes => nodes.map(n => n.getAttribute("data-vh-flag"))))
+    .toEqual(countries.map(([code]) => "/developer/flags/" + code.toLowerCase() + ".svg"));
+  await page.setViewportSize({width: 390, height: 341});
+  await expect(picker).toBeInViewport({ratio: .99});
+  await search.fill("no such place");
+  await expect(picker.getByRole("status")).toBeVisible();
+  await search.fill("+94");
+  await expect(picker.getByRole("option")).toHaveText("Sri Lanka+94");
+  await expect(picker.getByRole("option").locator("img")).toHaveAttribute("src", "/developer/flags/lk.svg");
+  await search.press("Enter");
+  await expect(button).toHaveText("+94");
+  await expect(button).toBeFocused();
+  await expect(page.locator('[name="phone_country"]')).toHaveValue("LK");
+  await button.click();
+  await search.fill("uae");
+  await expect(picker.getByRole("option")).toHaveText("United Arab Emirates+971");
+  await search.press("Escape");
+  await expect(picker).toHaveCount(0);
+  await expect(button).toHaveText("+94");
+  await button.click();
+  await search.fill("United");
+  await search.press("ArrowDown");
+  await search.press("Enter");
+  await expect(button).toHaveText("+44");
+});
+
+test("content rises once and developer counters finish with their original values", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  await expect(page.locator(".vh-hero [data-vh-reveal]")).toHaveCount(0);
+  const bio = page.locator(".vh-bio");
+  const figures = page.locator(".vh-figures");
+  const reveal = () => figures.evaluate(el => el.scrollIntoView({ behavior: "instant", block: "center" }));
+  await expect(bio).toHaveCSS("opacity", "0");
+  await reveal();
+  await expect.poll(() => bio.evaluate(el => el.getAnimations().length)).toBe(1);
+  const units = figures.locator('[data-vh-value="6000"]');
+  await expect(units).not.toHaveText("6,000");
+  await expect(figures.locator("dt")).toHaveText(["20 Years", "30+", "6,000+", "21+"]);
+  await expect(bio).toHaveCSS("opacity", "1");
+  await page.evaluate(() => scrollTo({top:0, behavior:"instant"}));
+  await page.waitForTimeout(150);
+  await reveal();
+  await page.waitForTimeout(250);
+  await expect(units).toHaveText("6,000", {timeout: 200});
+  expect(await bio.evaluate(el => el.getAnimations().length)).toBe(0);
+});

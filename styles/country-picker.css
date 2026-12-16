@@ -1,0 +1,66 @@
+html:has(.vh-country-menu[open]) { overflow: hidden; }
+.vh-country-menu {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 0;
+  width: min(362px, 100vw - 24px);
+  height: 350px;
+  border: 1px solid #c2d5e9;
+  border-radius: 10px;
+  color: #071a31;
+  background: #fff;
+  box-shadow: 0 16px 52px #03183245;
+  font-size: 15px;
+  font-weight: 450;
+  overflow: hidden;
+}
+.vh-country-menu[open] { display: flex; flex-direction: column; }
+.vh-country-menu[data-vh-filtered] { height: auto; }
+.vh-country-menu[data-vh-filtered] .vh-country-options { max-height: 292px; }
+.vh-country-menu::backdrop { background: #01132629; }
+.vh-country-search {
+  display: flex;
+  align-items: center;
+  padding: 6px 5px 6px 10px;
+  flex-shrink: 0;
+  border-bottom: 1px solid #d6e2f1;
+}
+.vh-country-search input {
+  min-width: 0;
+  flex: 1;
+  padding: 0 10px;
+  height: 40px;
+  border: 1px solid #bdcde1;
+  border-radius: 5px;
+  font: inherit;
+  font-size: 16px;
+  color: inherit;
+  background: #f6faff;
+}
+.vh-country-search input:focus { outline: 1px solid var(--vh-title-blue); outline-offset: 0; }
+.vh-country-search input::placeholder { font-size: 14px; color: #506881; }
+.vh-country-search button { width: 42px; height: 42px; font-size: 24px; }
+.vh-country-options {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #9fb3cc white;
+}
+.vh-country-options [role="option"] {
+  display: grid;
+  grid-template-columns: 23px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 15px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.vh-country-options img { object-fit: contain; }
+.vh-country-options span:last-child { color: #35537a; font-variant-numeric: tabular-nums; }
+.vh-country-options [aria-selected="true"] { color: var(--vh-title-blue); font-weight: 650; }
+.vh-country-options [data-vh-active] { background: #e2edff; }
+@media (hover: hover) {
+  .vh-country-options [role="option"]:hover { background: #edf5ff; }
+}
+.vh-country-empty { padding: 20px 15px; color: #506881; }

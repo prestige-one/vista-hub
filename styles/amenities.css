@@ -1,0 +1,159 @@
+.vh-amenities {
+  background: var(--vh-ink);
+  color: white;
+  padding-block: 72px;
+}
+.vh-amenities:focus-visible { outline-offset: -3px; }
+.vh-amenities-inner { width: min(1280px, 100% - 112px); margin-inline: auto; }
+.vh-amenities-heading { max-width: 730px; text-align: center; margin: 0 auto 34px; }
+.vh-amenities-eyebrow {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  color: var(--vh-ice);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+.vh-amenities-eyebrow::before { content: ""; width: 6px; height: 6px; background: currentColor; }
+.vh-amenities-heading h2 {
+  font-size: var(--vh-section-size);
+  font-weight: 500;
+  letter-spacing: -.04em;
+  line-height: 1.15;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.vh-amenities-heading h2 span { color: var(--vh-ice); }
+.vh-amenities-heading p:last-child {
+  max-width: 660px;
+  margin: 20px auto 0;
+  font-size: clamp(.95rem, 1.1vw, 1.2rem);
+  line-height: 1.6;
+  color: #c7ddf1;
+  text-wrap: balance;
+}
+.vh-motion {
+  --vh-motion-direction: 1;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: clamp(450px, 48vw, 680px);
+  background: #09243d;
+  border-radius: 5px;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  text-shadow: 0 1px 3px #02102bcc, 0 2px 10px #02102b99;
+}
+.vh-motion-backgrounds, .vh-motion-frame {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.vh-motion-backgrounds { z-index: -1; overflow: hidden; }
+.vh-motion-frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.vh-motion-incoming { opacity: 0; z-index: 1; }
+.vh-motion[data-moving] .vh-motion-incoming { animation: vh-motion-arrive 1.05s cubic-bezier(.72,0,.2,1) both; }
+.vh-motion[data-moving] .vh-motion-outgoing { animation: vh-motion-depart 1.05s cubic-bezier(.72,0,.2,1) both; }
+.vh-motion-brand {
+  position: absolute;
+  top: 30px;
+  left: 3.7%;
+  font-size: 15px;
+  letter-spacing: 2.5px;
+  padding: 8px 0;
+  text-transform: uppercase;
+}
+.vh-motion-brand span { display: block; font-size: 7px; letter-spacing: 1.9px; margin-top: 7px; }
+.vh-motion-bottom {
+  /* Tie the fade to the caption so wrapped titles keep the same contrast. */
+  --vh-fade: clamp(90px, 10vw, 150px);
+  position: absolute;
+  inset: auto 0 0;
+  padding: var(--vh-fade) 18px clamp(20px, 2.8vw, 40px);
+  background: linear-gradient(to bottom, transparent, rgb(0 0 0 / 58%) var(--vh-fade), rgb(0 0 0 / 84%));
+  text-align: center;
+  text-shadow: 0 1px 4px #0006;
+}
+.vh-motion[data-moving] .vh-motion-title { animation: vh-motion-copy .85s cubic-bezier(.2,.65,.2,1) both .12s; }
+.vh-motion-title p {
+  text-transform: uppercase;
+  font-size: clamp(10px, .84vw, 12px);
+  font-weight: 600;
+  letter-spacing: .18em;
+  margin-bottom: 10px;
+}
+.vh-motion-title h3 {
+  font-size: clamp(26px, 2.8vw, 38px);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+  margin: 0;
+}
+.vh-motion-navigation {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.6vw, 22px);
+  max-width: 330px;
+  margin: clamp(12px, 1.4vw, 20px) auto 0;
+}
+.vh-motion-navigation button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 0 4px;
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .09em;
+}
+.vh-motion-navigation svg { width: 21px; height: 16px; }
+.vh-motion-progress { height: 2px; flex: 1; background: #ffffff60; }
+.vh-motion-progress span { display: block; height: 100%; background: var(--vh-ice); transition: width .7s ease; }
+.vh-motion-navigation button:hover { color: var(--vh-ice); }
+.vh-motion button[aria-disabled="true"] { opacity: .8; }
+@keyframes vh-motion-arrive {
+  0% { transform: translateX(calc(var(--vh-motion-direction) * 90%)) scaleX(1.15); filter: blur(16px); opacity: 0; }
+  15% { opacity: 1; }
+  35% { filter: blur(12px); }
+  100% { transform: translateX(0) scaleX(1); filter: blur(0); opacity: 1; }
+}
+@keyframes vh-motion-depart {
+  0% { transform: translateX(0) scaleX(1); filter: blur(0); }
+  55% { filter: blur(18px); }
+  100% { transform: translateX(calc(var(--vh-motion-direction) * -100%)) scaleX(1.2); filter: blur(18px); }
+}
+@keyframes vh-motion-copy {
+  from { opacity: 0; transform: translateX(calc(var(--vh-motion-direction) * 70px)); filter: blur(7px); }
+  to { opacity: 1; transform: translateX(0); filter: blur(0); }
+}
+@media (max-width: 1100px) {
+  .vh-amenities-inner { width: calc(100% - 64px); }
+}
+@media (max-width: 760px) {
+  .vh-amenities { padding-block: 56px; }
+  .vh-amenities-inner { width: calc(100% - 40px); }
+  .vh-motion { height: 500px; }
+  .vh-motion-brand { top: 20px; left: 24px; font-size: 14px; }
+  .vh-motion-navigation { max-width: 285px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vh-motion[data-moving] .vh-motion-frame, .vh-motion[data-moving] .vh-motion-title { animation: none; }
+  .vh-motion-progress span { transition: none; }
+}
+
+/* The canvas is shown only while the two full-size photos are blending. */
+.vh-morph-canvas, .vh-motion-frame > img + img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}

@@ -1,0 +1,52 @@
+[
+  {
+    "id": "mini-golf",
+    "title": "Mini-Golf",
+    "category": "Outdoors"
+  },
+  {
+    "id": "prestige-fitness",
+    "title": "Prestige Fitness",
+    "category": "Wellness"
+  },
+  {
+    "id": "wellness-area",
+    "title": "Wellness Area",
+    "category": "Wellness"
+  },
+  {
+    "id": "foosball",
+    "title": "Foosball",
+    "category": "Social"
+  },
+  {
+    "id": "pool-table",
+    "title": "Pool Table",
+    "category": "Social"
+  },
+  {
+    "id": "garden-terrace",
+    "title": "Garden Terrace",
+    "category": "Outdoors"
+  },
+  {
+    "id": "aqua-vista",
+    "title": "Aqua Vista",
+    "category": "Outdoors"
+  },
+  {
+    "id": "garden-lounge",
+    "title": "Garden Lounge",
+    "category": "Outdoors"
+  },
+  {
+    "id": "grill-pavilion",
+    "title": "Grill Pavilion",
+    "category": "Outdoors"
+  },
+  {
+    "id": "open-air-fitness-deck",
+    "title": "Open-Air Fitness Deck",
+    "category": "Outdoors"
+  }
+]

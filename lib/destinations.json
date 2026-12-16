@@ -1,0 +1,82 @@
+[
+  {
+    "name": "Al Barari",
+    "km": 2.4,
+    "minutes": 4,
+    "icon": "rarari",
+    "photo": "al-barari",
+    "side": "left"
+  },
+  {
+    "name": "Global Village",
+    "km": 3.7,
+    "minutes": 7,
+    "icon": "global-village",
+    "photo": "global-village",
+    "side": "right"
+  },
+  {
+    "name": "Dubai Silicon Oasis",
+    "km": 8.9,
+    "minutes": 7,
+    "icon": "silicon",
+    "photo": "silicon-oasis",
+    "side": "above"
+  },
+  {
+    "name": "Dubai Science Park",
+    "km": 12.9,
+    "minutes": 12,
+    "icon": "science-park",
+    "photo": "science-park",
+    "side": "left"
+  },
+  {
+    "name": "Arabian Ranches",
+    "km": 13.6,
+    "minutes": 12,
+    "icon": "arabian-ranches",
+    "photo": "arabian",
+    "side": "right"
+  },
+  {
+    "name": "Dubai Hills Mall",
+    "km": 14.3,
+    "minutes": 13,
+    "icon": "dubai-hills-mall",
+    "photo": "dubai-hills",
+    "side": "left"
+  },
+  {
+    "name": "Downtown Dubai",
+    "km": 23.4,
+    "minutes": 17,
+    "icon": "downtown",
+    "photo": "burj",
+    "side": "left"
+  },
+  {
+    "name": "Dubai Mall",
+    "km": 23.1,
+    "minutes": 18,
+    "icon": "dubai-mall",
+    "photo": "dubai",
+    "side": "right"
+  },
+  {
+    "name": "Dubai International Airport",
+    "km": 25.5,
+    "minutes": 20,
+    "icon": "dxb",
+    "photo": "dxb",
+    "side": "left"
+  },
+  {
+    "name": "Palm Jumeirah",
+    "km": 24.3,
+    "minutes": 20,
+    "icon": "palm-jumeirah",
+    "photo": "palm-island",
+    "side": "right"
+  }
+]
