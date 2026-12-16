@@ -1,9 +1,84 @@
 .vh-partners {
   isolation: isolate;
   overflow: clip;
-  padding: clamp(64px, 5.3vw, 110px) 5vw 26.25vw;
-  background: linear-gradient(#fff, #f8fbff 32%, #eaf4ff 67%, #93c8fc 82%, var(--vh-ink) 98%);
+  padding: clamp(72px, 6vw, 116px) 5vw clamp(80px, 6.5vw, 128px);
+  background: radial-gradient(ellipse at 50% 20%, #fff 38%, #f4f9ff 74%, #e4efff);
 }
+
+/* Frame the copy with two detail views of the glass facade. */
+.vh-facade {
+  position: absolute;
+  z-index: -1;
+  inset: auto auto clamp(-42px, 12vw - 210px, 0px) 0;
+  width: min(34vw, 610px);
+  aspect-ratio: 600 / 560;
+  height: auto;
+  mask-image: linear-gradient(104deg, #000 9%, #0008 39%, transparent 76%);
+  opacity: .47;
+  pointer-events: none;
+}
+.vh-facade-right {
+  left: auto;
+  right: 0;
+  transform: scaleX(-1);
+  width: min(37vw, 665px);
+}
+
+/* Scale the drawing and the stagger together when changing the cycle. */
+@media (prefers-reduced-motion: no-preference) {
+  .vh-facade[data-vh-draw="active"] {
+    --vh-cycle: 12s;
+    --vh-start: 0ms;
+    animation: vh-draft-ink var(--vh-cycle) ease infinite;
+  }
+  .vh-facade-right[data-vh-draw="active"] { --vh-start: calc(var(--vh-cycle) * .015); }
+  .vh-facade[data-vh-draw="active"] :is(.vh-facade-guides, .vh-facade-roof, .vh-facade-floors path) {
+    --vh-stroke: 610;
+    animation: vh-draft-line var(--vh-cycle) cubic-bezier(.32, .05, .35, 1) infinite backwards;
+    animation-delay: calc(var(--vh-start) + var(--vh-delay, 0ms));
+  }
+  .vh-facade-roof { --vh-delay: calc(var(--vh-cycle) * .02); }
+  .vh-facade[data-vh-draw="active"] .vh-facade-floors path {
+    --vh-stroke: 1500;
+  }
+  .vh-facade-floors path:nth-child(1) { --vh-delay: calc(var(--vh-cycle) * .05); }
+  .vh-facade-floors path:nth-child(2) { --vh-delay: calc(var(--vh-cycle) * .06); }
+  .vh-facade-floors path:nth-child(3) { --vh-delay: calc(var(--vh-cycle) * .07); }
+  .vh-facade-floors path:nth-child(4) { --vh-delay: calc(var(--vh-cycle) * .085); }
+  .vh-facade-floors path:nth-child(5) { --vh-delay: calc(var(--vh-cycle) * .1); }
+  .vh-facade-floors path:nth-child(6) { --vh-delay: calc(var(--vh-cycle) * .115); }
+  .vh-facade-floors path:nth-child(7) { --vh-delay: calc(var(--vh-cycle) * .13); }
+  .vh-facade[data-vh-draw="active"] .vh-facade-windows {
+    animation: vh-draft-windows var(--vh-cycle) ease-in-out calc(var(--vh-start) + var(--vh-cycle) * .085) infinite backwards;
+  }
+  .vh-facade[data-vh-draw="active"] .vh-facade-glass {
+    animation: vh-draft-glass var(--vh-cycle) ease calc(var(--vh-start) + var(--vh-cycle) * .17) infinite backwards;
+  }
+}
+@keyframes vh-draft-ink {
+  0%, 100% { opacity: 0; }
+  4%, 18% { opacity: .77; }
+  33%, 89% { opacity: .47; }
+}
+@keyframes vh-draft-line {
+  0%, 100% { stroke-dasharray: var(--vh-stroke) 1800; }
+  0% { stroke-dashoffset: var(--vh-stroke); }
+  0%, 11% { fill-opacity: 0; }
+  17%, 100% { stroke-dashoffset: 0; fill-opacity: 1; }
+  0%, 74% { opacity: 1; }
+  84%, 100% { opacity: 0; }
+}
+@keyframes vh-draft-windows {
+  0% { clip-path: inset(0 0 100%); }
+  16%, 100% { clip-path: inset(0); }
+  0%, 65% { opacity: 1; }
+  78%, 100% { opacity: 0; }
+}
+@keyframes vh-draft-glass {
+  0%, 67%, 100% { opacity: 0; }
+  14%, 53% { opacity: 1; }
+}
+
 .vh-partners h2 { max-width: 24em; line-height: 1.16; }
 .vh-partners .vh-intro-copy { max-width: 58ch; margin-top: 22px; line-height: 1.58; }
 .vh-partners + .vh-amenities { padding-top: 100px; }
@@ -47,25 +122,15 @@
 .vh-duo > div:last-child img { width: 146px; }
 .vh-duo span { color: #477497; font-size: 26px; font-weight: 300; }
 
-/* The fades stay fixed while the photograph moves behind the logos. */
-.vh-horizon {
-  position: absolute;
-  z-index: -1;
-  inset: auto 0 0;
-  height: 36vw;
-  overflow: clip;
-  mask-image: linear-gradient(transparent 13%, #0001 30%, #0005 44%, #000 64%);
-}
-.vh-horizon img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
-.vh-horizon::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(transparent 68%, var(--vh-ink) 99%);
-}
 @media (max-width: 800px) {
-  .vh-partners { padding: 55px 5.5vw 51vw; }
-  .vh-partners h2 { line-height: 1.12; }
+  .vh-partners { padding: 57px 5.5vw min(36vw, 188px); }
+  .vh-partners h2 { margin-inline: -1vw; letter-spacing: -.055em; line-height: 1.07; }
+  .vh-facade {
+    width: min(53vw, 300px);
+    bottom: max(-10vw, -60px);
+    mask-image: linear-gradient(105deg, #000 12%, #0009 50%, transparent 89%);
+  }
+  .vh-facade-left { width: min(48vw, 264px); }
   .vh-partners .vh-intro-copy { max-width: 40ch; margin-top: 18px; }
   .vh-partner-open { gap: 7px; font-size: 10px; letter-spacing: .12em; margin-top: 14px; }
   .vh-duo { gap: 1.5vw; margin-top: 6px; }
@@ -73,18 +138,4 @@
   .vh-duo img { width: min(35vw, 194px); height: min(17vw, 86px); }
   .vh-duo > div:last-child img { width: min(29vw, 146px); }
   .vh-duo span { font-size: 20px; }
-  .vh-horizon { height: 67vw; }
-  .vh-horizon img { object-position: 49% top; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .vh-horizon img {
-      animation: vh-skyline-drift linear both;
-      animation-timeline: view();
-    }
-  }
-}
-@keyframes vh-skyline-drift {
-  from { transform: translateY(-3%); }
-  to { transform: translateY(3%); }
 }

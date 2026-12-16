@@ -33,7 +33,7 @@
   font-weight: 550;
   margin: .32em 0 .36em;
 }
-.vh-standard h2 span { color: var(--vh-title-blue); display: block; }
+.vh-standard h2 .vh-title-accent { color: var(--vh-title-blue); display: block; }
 .vh-standard-intro > p:last-child, .vh-feature p {
   font-size: var(--vh-body-size);
   color: #40556d;

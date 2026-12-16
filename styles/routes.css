@@ -303,7 +303,7 @@
   font-size: var(--vh-subtitle-size, 1.6rem);
 }
 .vh-route-copy :is(h1,h2) { margin: 0; font-size: var(--vh-section-size, 2.5rem); letter-spacing: -.05em; line-height: 1.04; font-weight: 600; }
-.vh-route-copy :is(h1,h2) span { color: var(--vh-accent); }
+.vh-route-copy :is(h1,h2) .vh-title-accent { color: var(--vh-accent); }
 .vh-stops {
   display: grid;
   grid-auto-rows: minmax(min-content, 1fr);

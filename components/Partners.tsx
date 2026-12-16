@@ -1,3 +1,5 @@
+import RevealWords from "./RevealWords";
+import Facade from "./Facade";
 import TextCharSlide from "./TextCharSlide";
 
 const intro = "The world\u2019s most influential enterprises understand the power of presence.";
@@ -7,8 +9,10 @@ const rest = " is where that presence finds its address.";
 export default function Partners() {
   return (
     <section className="vh-intro vh-partners" id="vh-partners" aria-label="About Vista Hub">
+      <Facade side="left" />
+      <Facade side="right" />
       <h2 data-vh-reveal="80" aria-label={intro + " " + highlight + rest}>
-        {intro} <TextCharSlide highlight={highlight} rest={rest} />
+        <RevealWords text={intro} /> <TextCharSlide highlight={highlight} rest={rest} />
       </h2>
       <p className="vh-intro-copy" data-vh-reveal="140">A remarkable business address is an extension of identity: a statement of confidence, an expression of progress and a foundation for everything that follows.</p>
       <button type="button" className="vh-partner-open" data-vh-reveal="190" data-vh-panel="partnership" aria-haspopup="dialog">
@@ -25,9 +29,6 @@ export default function Partners() {
         <div>
           <img src="/hero/drake-scull.webp" width="500" height="269" alt="Drake &amp; Scull International" loading="lazy" />
         </div>
-      </div>
-      <div className="vh-horizon">
-        <img data-vh-lazy="/partners/dubai-skyline.webp" width="1500" height="701" alt="" loading="lazy" decoding="async" />
       </div>
     </section>
   );

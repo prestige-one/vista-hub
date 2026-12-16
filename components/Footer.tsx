@@ -52,12 +52,12 @@ export default function Footer() {
           </div>
           <div className="vh-footer-mural" aria-hidden="true">
             <div className="vh-footer-word" data-vh-reveal="180">VISTA HUB</div>
-            <img className="vh-footer-building" src="/hero/vista-hub.webp" width="2000" height="1082" alt="" loading="lazy" decoding="async" />
+            <img className="vh-footer-building" data-vh-reveal="100" src="/hero/vista-hub.webp" width="2000" height="1082" alt="" loading="lazy" decoding="async" />
           </div>
         </div>
       </div>
       <div className="vh-footer-bottom">
-        <div className="vh-footer-frame">
+        <div className="vh-footer-frame" data-vh-reveal="80">
           <p>&copy; 2026 Prestige One Developments. All rights reserved.</p>
           <nav aria-label="Legal">
             <a href="https://prestigeone.ae/terms-conditions" target="_blank" rel="noopener noreferrer">Terms &amp; conditions</a>

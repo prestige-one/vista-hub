@@ -1,9 +1,10 @@
+import RevealWords from "./RevealWords";
 import destinations from "../lib/destinations.json";
 
 export default function Location() {
   return (
     <section className="vh-explorer" id="vh-location" tabIndex={-1} aria-labelledby="vh-location-title">
-      <div className="vh-map" role="region" tabIndex={0} aria-label="Dubai road map. Drag or use arrow keys to pan. Select a destination to draw its route.">
+      <div className="vh-map" data-vh-reveal="fade" role="region" tabIndex={0} aria-label="Dubai road map. Drag or use arrow keys to pan. Select a destination to draw its route.">
         <div className="vh-world" aria-hidden="true">
           <img loading="lazy" decoding="async" data-vh-src="/location/dubai-map.webp" width="3840" height="3200" alt="" />
           <img loading="lazy" decoding="async" className="vh-detail" data-vh-src="/location/majan-map.webp" width="2560" height="2560" alt="" />
@@ -47,7 +48,7 @@ export default function Location() {
       <div className="vh-route-panel" data-vh-reveal="100">
         <div className="vh-route-copy">
           <p className="vh-kicker">From Vista Hub · Majan</p>
-          <h2 id="vh-location-title">Well connected.<br /><span>In every direction.</span></h2>
+          <h2 id="vh-location-title"><RevealWords text="Well connected." /><br /><span className="vh-title-accent"><RevealWords text="In every direction." /></span></h2>
           <nav className="vh-stops" aria-label="Choose destination">
             {destinations.map(stop => (
               <button key={stop.icon} type="button" aria-pressed="false">

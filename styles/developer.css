@@ -11,7 +11,7 @@
   gap: 6.2%;
   align-items: center;
 }
-.vh-dev-main { padding: 72px 0; }
+.vh-dev-main { padding-block: 110px 72px; }
 .vh-form, .vh-bio { min-width: 0; }
 .vh-kick {
   margin: 0;
@@ -192,7 +192,7 @@ select.vh-control,.vh-dial {
 }
 @media (max-width:1000px) {
   .vh-dev-main,.vh-cred-inner { width: min(660px,90%); grid-template-columns: 1fr; gap: 40px; }
-  .vh-dev-main { padding: 54px 0; }
+  .vh-dev-main { padding-bottom: 54px; }
   .vh-form { grid-row: 1; }
   .vh-awards { padding: 32px 0 0; border: 0; border-top: 1px solid #ffffff30; }
   .vh-logos img { height: min(10.5vw,64px); }
@@ -202,7 +202,7 @@ select.vh-control,.vh-dial {
 }
 @media (max-width:565px) {
   .vh-dev { background: linear-gradient(172deg,#071a31 72vw,#e0effe calc(72vw + 1px),white 44%); }
-  .vh-dev-main { padding: 12px 0 46px; gap: 56px; }
+  .vh-dev-main { padding-bottom: 46px; gap: 56px; }
   .vh-form { padding: 29px 22px; border: 1px solid #7acbff38; }
   .vh-form h3 { font-size: clamp(23px,6.8vw,30px); }
   .vh-form::before { width: 234px; top: -7px; }

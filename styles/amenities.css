@@ -1,7 +1,7 @@
 .vh-amenities {
-  background: var(--vh-ink);
+  background: linear-gradient(180deg, #061931, #123858 54%, #e1ecf6 54%, #f6faff 88%, #fff);
   color: white;
-  padding-block: 72px;
+  padding-bottom: 110px;
 }
 .vh-amenities:focus-visible { outline-offset: -3px; }
 .vh-amenities-inner { width: min(1280px, 100% - 112px); margin-inline: auto; }
@@ -28,7 +28,7 @@
   text-transform: uppercase;
   text-wrap: balance;
 }
-.vh-amenities-heading h2 span { color: var(--vh-ice); }
+.vh-amenities-heading h2 .vh-title-accent { color: var(--vh-ice); }
 .vh-amenities-heading p:last-child {
   max-width: 660px;
   margin: 20px auto 0;
@@ -45,6 +45,7 @@
   height: clamp(450px, 48vw, 680px);
   background: #09243d;
   border-radius: 5px;
+  box-shadow: 0 0 0 1px #ffffff24, 0 6px 14px -4px #030e2566, 0 34px 55px -18px #071e40a1;
   touch-action: pan-y pinch-zoom;
   user-select: none;
   text-shadow: 0 1px 3px #02102bcc, 0 2px 10px #02102b99;
@@ -138,7 +139,6 @@
   .vh-amenities-inner { width: calc(100% - 64px); }
 }
 @media (max-width: 760px) {
-  .vh-amenities { padding-block: 56px; }
   .vh-amenities-inner { width: calc(100% - 40px); }
   .vh-motion { height: 500px; }
   .vh-motion-brand { top: 20px; left: 24px; font-size: 14px; }

@@ -34,6 +34,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
+  .vh-title-word { display: inline-block; }
   .vh-reveal-pending:not(:focus-within) { opacity: 0; }
 }
 .vh-explorer:focus { outline-offset: -3px; }

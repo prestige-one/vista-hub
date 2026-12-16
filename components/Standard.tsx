@@ -1,9 +1,11 @@
+import RevealWords from "./RevealWords";
+
 export default function Standard() {
   return (
     <section className="vh-standard" id="vh-standard" aria-labelledby="vh-standard-title">
       <header className="vh-standard-intro" data-vh-reveal="80">
         <p className="vh-standard-eyebrow">The Grade A standard</p>
-        <h2 id="vh-standard-title">A new standard for <span>commercial excellence.</span></h2>
+        <h2 id="vh-standard-title"><RevealWords text="A new standard for" /> <span className="vh-title-accent"><RevealWords text="commercial excellence." /></span></h2>
         <p>Every element of Vista Hub has been considered to elevate the working day. It is a considered commercial investment, offering the freedom of ownership and a workplace designed for long-term ambition.</p>
       </header>
       <div className="vh-standard-gallery" data-vh-reveal="120" role="group" aria-label="Vista Hub feature gallery">

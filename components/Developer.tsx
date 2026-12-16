@@ -1,3 +1,4 @@
+import RevealWords from "./RevealWords";
 import EnquiryForm from "./EnquiryForm";
 import Credentials from "./Credentials";
 
@@ -7,7 +8,7 @@ export default function Developer() {
       <div className="vh-dev-main">
         <div className="vh-bio" data-vh-reveal="80" id="vh-developer">
           <div className="vh-kick">The developer</div>
-          <h2 id="vh-dev-title">Prestige One Developments</h2>
+          <h2 id="vh-dev-title"><RevealWords text="Prestige One Developments" /></h2>
           <div className="vh-profile">
             <p>Prestige One Developments is a Dubai-based real estate developer creating residential and commercial spaces shaped around how people live, work, and experience the city.</p>
             <p>Backed by a group business legacy spanning more than 58 years, our approach brings together local market experience, considered design and a long-term vision for Dubai.</p>
