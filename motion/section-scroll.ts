@@ -29,14 +29,16 @@ function stops(sections: HTMLElement[]) {
 
 export function initSectionScroll(signal: AbortSignal) {
   const sections = Array.from(document.querySelectorAll<HTMLElement>(
-    ".vh-hero, .vh-standard, .vh-explorer, .vh-partners, .vh-amenities, .vh-dev, .vh-footer"
+    ".vh-hero, .vh-standard, .vh-explorer"
   ));
-  if (!sections.length) return;
+  const map = sections.at(-1);
+  if (!map?.matches(".vh-explorer")) return;
 
   let tween: gsap.core.Tween | undefined;
   let lastWheel = -Infinity;
   let delta = 0;
   let consumed = false;
+  let nativeGesture = false;
   let lastDirection = 0;
 
   function finish() {
@@ -47,6 +49,7 @@ export function initSectionScroll(signal: AbortSignal) {
   function interrupt() {
     tween?.kill();
     consumed = false;
+    nativeGesture = false;
     delta = 0;
   }
 
@@ -61,6 +64,7 @@ export function initSectionScroll(signal: AbortSignal) {
     const direction = Math.sign(event.deltaY);
     if (now - lastWheel > gestureGap || direction !== lastDirection) {
       consumed = false;
+      nativeGesture = false;
       delta = 0;
     }
     lastWheel = now;
@@ -75,8 +79,14 @@ export function initSectionScroll(signal: AbortSignal) {
     const list = target.closest(".vh-stops");
     if (list && (direction > 0 ? list.scrollTop + list.clientHeight < list.scrollHeight - 1 : list.scrollTop > 1)) return;
 
-    const end = document.documentElement.scrollHeight - window.innerHeight;
-    if (direction > 0 ? window.scrollY >= end - tolerance : window.scrollY <= tolerance) return;
+    // Keep a native gesture native even if trackpad inertia crosses back above the map.
+    if (nativeGesture) return;
+    const mapTop = map.getBoundingClientRect().top;
+    if (mapTop < -tolerance || (direction > 0 && mapTop <= tolerance)) {
+      nativeGesture = true;
+      return;
+    }
+    if (direction < 0 && window.scrollY <= tolerance) return;
 
     event.preventDefault();
     delta += event.deltaMode === WheelEvent.DOM_DELTA_PIXEL ? event.deltaY : direction * wheelThreshold;
@@ -92,7 +102,7 @@ export function initSectionScroll(signal: AbortSignal) {
     consumed = true;
     document.documentElement.classList.add("vh-scrolling");
     tween = gsap.to(window, {
-      scrollTo: { y: Math.min(destination, end), autoKill: true },
+      scrollTo: { y: destination, autoKill: true },
       duration: 1.25,
       ease: "power2.inOut",
       onComplete: finish,
