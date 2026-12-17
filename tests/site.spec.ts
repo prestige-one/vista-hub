@@ -41,6 +41,39 @@ test("static hero, dialogs and navigation", async ({page}) => {
   expect(missing).toBe(0);
 });
 
+test("header contact captures leads independently of the page form", async ({page}) => {
+  const leads: unknown[] = [];
+  await page.route("**/api/lead", route => {
+    leads.push(route.request().postDataJSON());
+    return route.fulfill({json: {success: true}});
+  });
+  await page.setViewportSize({width:390,height:844});
+  await page.locator(".vh-contact").click();
+  const modal = page.getByRole("dialog", {name:"Express your interest!"});
+  await expect(modal).toBeInViewport();
+  await modal.locator(".vh-submit").click();
+  await expect(modal.getByLabel("Full name")).toBeFocused();
+  await modal.getByLabel("Full name").fill("Vista QA");
+  await modal.getByLabel("Email address").fill("modal@example.test");
+  await modal.locator(".vh-dial").click();
+  await modal.getByRole("combobox", {name:"Search country or dial code"}).fill("Sri Lanka");
+  await page.getByRole("option", {name:/Sri Lanka/}).click();
+  await expect(modal.locator(".vh-dial")).toContainText("+94");
+  await modal.getByLabel("Phone number").fill("0712345678");
+  await modal.getByLabel("I'm interested in").selectOption("Retail space");
+  await modal.getByLabel("I am a").selectOption("Investor");
+  await modal.locator(".vh-submit").click();
+  await expect(modal.getByRole("status")).toContainText("Thank you");
+  expect(leads).toEqual([{
+    name:"Vista QA", email:"modal@example.test", phone_country:"LK", phone_dial_code:"+94",
+    phone:"0712345678", interest:"Retail space", role:"Investor"
+  }]);
+  await modal.getByRole("button", {name:"Close", exact:true}).click();
+  await expect(page.locator(".vh-contact")).toBeFocused();
+  await expect(page.locator("#vh-enquiry .vh-dial")).toContainText("+971");
+  await expect(page.locator("#vh-enquiry .vh-submit")).toBeEnabled();
+});
+
 test("mobile menu opens below the header and closes on navigation or dismissal", async ({page}) => {
   await page.setViewportSize({width: 390, height: 844});
   const trigger = page.getByRole("button", {name:"Menu", exact:true});

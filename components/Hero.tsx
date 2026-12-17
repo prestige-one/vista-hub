@@ -39,7 +39,7 @@ export default function Hero() {
       </header>
       <dl className="vh-stats">
         <div><dt>Commercial units</dt><dd data-vh-value="49">49</dd></div>
-        <div><dt>Ceiling heights</dt><dd>4–5 m</dd></div>
+        <div><dt>Ceiling heights</dt><dd>4-5 m</dd></div>
         <div><dt>Business &amp; lifestyle amenities</dt><dd><span data-vh-value="20">20</span>+</dd></div>
         <div><dt>Premium retail spaces</dt><dd data-vh-value="9">9</dd></div>
       </dl>

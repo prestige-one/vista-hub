@@ -44,3 +44,17 @@ test("mobile routes draw one continuous line and restart at Vista Hub on a new s
   await expect(map).toHaveClass(/vh-arrived/);
   await expect(map.locator(".vh-arrival h3")).toHaveText("Downtown Dubai");
 });
+
+test("tapping a map pin shows its card and continues to the next destination", async ({page}) => {
+  await page.goto("/#vh-location");
+  const map = page.locator(".vh-map");
+  await map.evaluate(el => el.scrollIntoView({ behavior: "instant", block: "center" }));
+  await expect(map).toHaveAttribute("data-vh-ready", "true");
+  await map.getByRole("button", {name: /^Dubai International Airport,/}).tap();
+  const title = map.locator(".vh-arrival h3");
+  await expect(title).toHaveText("Dubai International Airport");
+  await expect(map).toHaveClass(/vh-arrived/);
+  await expect(page.locator(".vh-playback")).toHaveAttribute("aria-label", "Pause animation");
+  await expect(title).toHaveText("Palm Jumeirah", {timeout: 6500});
+  await expect(map).toHaveClass(/vh-arrived/);
+});

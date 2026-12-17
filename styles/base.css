@@ -39,4 +39,5 @@
 }
 .vh-explorer:focus { outline-offset: -3px; }
 
+html.vh-scrolling { scroll-behavior: auto; }
 html:has(.vh-dialog[open]) { overflow: hidden; }

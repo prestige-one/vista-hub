@@ -1,8 +1,8 @@
 // The outer edge, storeys and glazing are separate so they can be drawn in sequence.
-export default function Facade({ side }: { side: "left" | "right" }) {
-  const id = "vh-facade-" + side;
+export default function Facade() {
+  const id = "vh-facade";
   return (
-    <svg className={"vh-facade " + id} viewBox="0 0 600 560" fill="none"
+    <svg className="vh-facade" viewBox="0 0 600 560" fill="none"
       data-vh-draw="" aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id={id + "-glass"} x2="1" y2=".4">

@@ -9,8 +9,7 @@ const rest = " is where that presence finds its address.";
 export default function Partners() {
   return (
     <section className="vh-intro vh-partners" id="vh-partners" aria-label="About Vista Hub">
-      <Facade side="left" />
-      <Facade side="right" />
+      <Facade />
       <h2 data-vh-reveal="80" aria-label={intro + " " + highlight + rest}>
         <RevealWords text={intro} /> <TextCharSlide highlight={highlight} rest={rest} />
       </h2>

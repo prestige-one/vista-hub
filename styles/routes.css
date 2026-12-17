@@ -209,7 +209,7 @@
 .vh-map:has(.vh-previewing) .vh-current:not(.vh-previewing) span { visibility: visible; }
 .vh-credits {
   position: absolute;
-  right: 8px;
+  right: 76px;
   bottom: 8px;
   z-index: 4;
   background: #051627f2;
@@ -393,7 +393,8 @@
   .vh-route-footer { position: static; padding: 1.25rem 5%; gap: 1rem; }
   .vh-route-footer small { text-align: right; }
   .vh-marker span { font-size: clamp(.6rem, 2vw, .86rem); padding: .2em .38em; }
-  .vh-credits[open] { max-width: calc(100% - 16px); }
+  .vh-credits { right: 60px; }
+  .vh-credits[open] { max-width: calc(100% - 68px); }
   .vh-origin > span { font-size: .6rem; padding: .4em .7em; gap: .4em; letter-spacing: .06em; }
   .vh-marker, .vh-traveller { width: 6px; }
   .vh-marker::before { inset: -9px; }

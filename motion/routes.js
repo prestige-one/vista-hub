@@ -404,10 +404,10 @@ export default function initRoutes(root, signal) {
     renderRoute();
   }
 
-  // Panel selections continue the tour. Map pins stay focused until Play.
-  function choose(index, continueTour = false) {
+  // Pins and panel buttons both resume the tour unless reduced motion requires an explicit Play.
+  function choose(index) {
     clearPreview();
-    playing = continueTour && (playing || !reducedMotion.matches);
+    playing = playing || !reducedMotion.matches;
     manual = !playing;
     selectRoute(index, 0, true);
     syncPlayback();
@@ -473,7 +473,7 @@ export default function initRoutes(root, signal) {
   routes.forEach((route, index) => {
     const button = stops.children[index];
     on(button, 'click', () => {
-      choose(index, true);
+      choose(index);
       if (!panelWidth && map.getBoundingClientRect().top < -40) {
         map.scrollIntoView({behavior: reducedMotion.matches ? 'instant' : 'smooth'});
       }

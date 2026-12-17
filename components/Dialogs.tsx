@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import CookiePreferences from "./CookiePreferences";
+import EnquiryForm from "./EnquiryForm";
 
 const panels = {
   partnership: {
@@ -10,17 +12,12 @@ const panels = {
   offices: {
     title: "Offices",
     body: <>
-      <p>Vista Hub offers 49 commercial units in Majan, Dubai. The Grade A offices feature freehold ownership, 4–5 metre ceilings and private balconies.</p>
+      <p>Vista Hub offers 49 commercial units in Majan, Dubai. The Grade A offices feature freehold ownership, 4-5 metre ceilings and private balconies.</p>
       <a className="vh-enquire" href="#vh-enquiry">Enquire now</a>
     </>
   },
-  contact: {
-    title: "Enquire now",
-    body: <>
-      <p>Speak with the Prestige One team about Grade A offices at Vista Hub in Majan, Dubai.</p>
-      <a className="vh-enquire" href="tel:80077378443">Call 800 PRESTIGE</a>
-    </>
-  }
+  cookies: { title: null, body: <CookiePreferences /> },
+  contact: { title: null, body: <EnquiryForm modal /> }
 };
 
 export default function Dialogs() {
@@ -45,9 +42,15 @@ export default function Dialogs() {
     node.querySelector("button")?.focus({ preventScroll: true });
   }, [active]);
 
+  const panel = active && panels[active];
+  const contact = active === "contact";
+  const variant = contact ? " vh-contact-modal" : active === "cookies" ? " vh-cookie-dialog" : "";
   return (
-    <dialog ref={dialog} className="vh-dialog" aria-labelledby="vh-dialog-title"
-      onClose={() => setActive(null)}
+    <dialog ref={dialog} className={"vh-dialog" + variant}
+      aria-labelledby={contact ? "vh-contact-enquiry-title" : "vh-dialog-title"}
+      onClose={event => {
+        if (event.target === event.currentTarget) setActive(null);
+      }}
       onClick={event => {
         const node = event.currentTarget;
         if ((event.target as Element).closest('a[href^="#"]')) node.close();
@@ -56,9 +59,9 @@ export default function Dialogs() {
         if (event.clientX < rect.left || event.clientX > rect.right ||
             event.clientY < rect.top || event.clientY > rect.bottom) node.close();
       }}>
-      <form method="dialog"><button className="vh-close" aria-label="Close">×</button></form>
-      <h2 id="vh-dialog-title">{active && panels[active].title}</h2>
-      <div className="vh-dialog-content">{active && panels[active].body}</div>
+      <button type="button" className="vh-close" aria-label="Close" onClick={() => dialog.current?.close()}>&times;</button>
+      {panel?.title && <h2 id="vh-dialog-title">{panel.title}</h2>}
+      <div className="vh-dialog-content">{panel?.body}</div>
     </dialog>
   );
 }

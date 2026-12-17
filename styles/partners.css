@@ -5,11 +5,12 @@
   background: radial-gradient(ellipse at 50% 20%, #fff 38%, #f4f9ff 74%, #e4efff);
 }
 
-/* Frame the copy with two detail views of the glass facade. */
+/* Mirror the drawing so it fades inward from the right edge. */
 .vh-facade {
   position: absolute;
   z-index: -1;
-  inset: auto auto clamp(-42px, 12vw - 210px, 0px) 0;
+  inset: auto 0 clamp(-42px, 12vw - 210px, 0px) auto;
+  transform: scaleX(-1);
   width: min(34vw, 610px);
   aspect-ratio: 600 / 560;
   height: auto;
@@ -17,25 +18,17 @@
   opacity: .47;
   pointer-events: none;
 }
-.vh-facade-right {
-  left: auto;
-  right: 0;
-  transform: scaleX(-1);
-  width: min(37vw, 665px);
-}
 
 /* Scale the drawing and the stagger together when changing the cycle. */
 @media (prefers-reduced-motion: no-preference) {
   .vh-facade[data-vh-draw="active"] {
     --vh-cycle: 12s;
-    --vh-start: 0ms;
     animation: vh-draft-ink var(--vh-cycle) ease infinite;
   }
-  .vh-facade-right[data-vh-draw="active"] { --vh-start: calc(var(--vh-cycle) * .015); }
   .vh-facade[data-vh-draw="active"] :is(.vh-facade-guides, .vh-facade-roof, .vh-facade-floors path) {
     --vh-stroke: 610;
     animation: vh-draft-line var(--vh-cycle) cubic-bezier(.32, .05, .35, 1) infinite backwards;
-    animation-delay: calc(var(--vh-start) + var(--vh-delay, 0ms));
+    animation-delay: var(--vh-delay, 0ms);
   }
   .vh-facade-roof { --vh-delay: calc(var(--vh-cycle) * .02); }
   .vh-facade[data-vh-draw="active"] .vh-facade-floors path {
@@ -49,10 +42,10 @@
   .vh-facade-floors path:nth-child(6) { --vh-delay: calc(var(--vh-cycle) * .115); }
   .vh-facade-floors path:nth-child(7) { --vh-delay: calc(var(--vh-cycle) * .13); }
   .vh-facade[data-vh-draw="active"] .vh-facade-windows {
-    animation: vh-draft-windows var(--vh-cycle) ease-in-out calc(var(--vh-start) + var(--vh-cycle) * .085) infinite backwards;
+    animation: vh-draft-windows var(--vh-cycle) ease-in-out calc(var(--vh-cycle) * .085) infinite backwards;
   }
   .vh-facade[data-vh-draw="active"] .vh-facade-glass {
-    animation: vh-draft-glass var(--vh-cycle) ease calc(var(--vh-start) + var(--vh-cycle) * .17) infinite backwards;
+    animation: vh-draft-glass var(--vh-cycle) ease calc(var(--vh-cycle) * .17) infinite backwards;
   }
 }
 @keyframes vh-draft-ink {
@@ -126,11 +119,10 @@
   .vh-partners { padding: 57px 5.5vw min(36vw, 188px); }
   .vh-partners h2 { margin-inline: -1vw; letter-spacing: -.055em; line-height: 1.07; }
   .vh-facade {
-    width: min(53vw, 300px);
+    width: min(48vw, 264px);
     bottom: max(-10vw, -60px);
     mask-image: linear-gradient(105deg, #000 12%, #0009 50%, transparent 89%);
   }
-  .vh-facade-left { width: min(48vw, 264px); }
   .vh-partners .vh-intro-copy { max-width: 40ch; margin-top: 18px; }
   .vh-partner-open { gap: 7px; font-size: 10px; letter-spacing: .12em; margin-top: 14px; }
   .vh-duo { gap: 1.5vw; margin-top: 6px; }

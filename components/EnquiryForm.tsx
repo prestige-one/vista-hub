@@ -7,7 +7,10 @@ import { normalisePhone, interests, roles } from "../lib/enquiry";
 
 const defaultCountry = countries.find(([code]) => code === "AE")!;
 
-export default function EnquiryForm() {
+export default function EnquiryForm({ modal = false }: { modal?: boolean }) {
+  const formId = modal ? "vh-contact-enquiry" : "vh-enquiry";
+  const phoneId = modal ? "vh-contact-phone" : "vh-phone";
+  const titleId = formId + "-title";
   const [country, setCountry] = useState(defaultCountry);
   const [status, setStatus] = useState("");
   const [state, setState] = useState<"idle" | "sending" | "sent">("idle");
@@ -53,8 +56,8 @@ export default function EnquiryForm() {
   }
 
   return (
-    <form className="vh-form" data-vh-reveal="150" id="vh-enquiry" action="/api/lead" method="post" onSubmit={submit} aria-busy={state === "sending"} aria-labelledby="vh-enquiry-title" tabIndex={-1}>
-      <h3 id="vh-enquiry-title">Express your interest!</h3>
+    <form className="vh-form" data-vh-reveal={modal ? undefined : "150"} id={formId} action="/api/lead" method="post" onSubmit={submit} aria-busy={state === "sending"} aria-labelledby={titleId} tabIndex={-1}>
+      <h3 id={titleId}>Express your interest!</h3>
       <p>Premium Grade A Corporate offices in Majan, Dubai.</p>
       <div className="vh-fields">
         <label>Full name
@@ -64,13 +67,13 @@ export default function EnquiryForm() {
           <input className="vh-control" name="email" type="email" autoComplete="email" required maxLength={254} pattern=".+@.+\..+" />
         </label>
         <div className="vh-wide">
-          <label htmlFor="vh-phone">Phone number <b aria-hidden="true">*</b></label>
+          <label htmlFor={phoneId}>Phone number <b aria-hidden="true">*</b></label>
           <div className="vh-pair">
             <CountryPicker selected={country} onPick={row => {
               setCountry(row);
               phoneField.current?.setCustomValidity("");
             }} />
-            <input ref={phoneField} className="vh-control" id="vh-phone" name="phone" type="tel" onInput={event => event.currentTarget.setCustomValidity("")} autoComplete="tel-national" required minLength={7} maxLength={25} />
+            <input ref={phoneField} className="vh-control" id={phoneId} name="phone" type="tel" onInput={event => event.currentTarget.setCustomValidity("")} autoComplete="tel-national" required minLength={7} maxLength={25} />
           </div>
         </div>
         <label>I'm interested in

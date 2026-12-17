@@ -13,12 +13,36 @@ const sections: Section[] = [
   [".vh-motion", () => import("../motion/morph-gallery")]
 ];
 
+const scrollMode = "(min-width: 1001px) and (min-height: 640px) and (orientation: landscape) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)";
+
+function setupDesktopScroll(signal: AbortSignal) {
+  const desktop = matchMedia(scrollMode);
+  let active: AbortController | undefined;
+  function stop() {
+    active?.abort();
+    active = undefined;
+  }
+  function sync() {
+    stop();
+    if (!desktop.matches) return;
+    active = new AbortController();
+    const session = active.signal;
+    void import("../motion/section-scroll").then(({ initSectionScroll }) => {
+      if (!session.aborted) initSectionScroll(session);
+    });
+  }
+  desktop.addEventListener("change", sync, { signal });
+  signal.addEventListener("abort", stop, { once: true });
+  sync();
+}
+
 // Keep the static page server-rendered. Only mount below-fold controllers near the viewport.
 export default function Interactions() {
   useEffect(() => {
     const controller = new AbortController();
     const { signal } = controller;
     initSectionReveals(signal);
+    setupDesktopScroll(signal);
     const hero = document.querySelector<HTMLElement>(".vh-hero");
     if (hero) initHero(hero, signal);
 

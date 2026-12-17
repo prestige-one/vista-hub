@@ -169,7 +169,7 @@
   text-transform: uppercase;
   font-weight: 600;
   letter-spacing: .04em;
-  font-size: clamp(.8rem, .92vw, 1.12rem);
+  font-size: clamp(.8rem, .92vw, 1rem);
   min-height: 44px;
   transition: color .2s;
 }
@@ -182,7 +182,7 @@
   justify-content: center;
   gap: 1em;
   padding: 0 1.4em;
-  min-height: clamp(44px, 3.25vw, 54px);
+  min-height: 47px;
   background: white;
   color: black;
   font-weight: 700;
@@ -290,8 +290,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 48px;
-  padding: 1em 1.65em;
+  min-height: clamp(44px, 3vw, 48px);
+  padding: .5em 1.65em;
   background: white;
   color: var(--vh-ink);
   font-size: clamp(.85rem, 1vw, 1.1rem);
@@ -299,17 +299,15 @@
   letter-spacing: .04em;
   text-transform: uppercase;
 }
-.vh-header .vh-contact, .vh-enquire:not([href^="tel:"]) {
+.vh-header .vh-contact, .vh-enquire {
   border: 1px solid white;
   transition: background-color .2s, color .2s;
 }
 .vh-header .vh-contact:is(:hover, :focus-visible),
-.vh-enquire:not([href^="tel:"]):is(:hover, :focus-visible) {
+.vh-enquire:is(:hover, :focus-visible) {
   background-color: transparent;
   color: white;
 }
-.vh-enquire[href^="tel:"] { transition: background-color .25s; }
-.vh-enquire[href^="tel:"]:hover { background-color: var(--vh-ice); }
 .vh-actions p {
   width: min(31vw, 41ch);
   font-size: clamp(.82rem, 1.08vw, 1.3rem);
@@ -349,6 +347,36 @@
 .vh-dialog h2 { margin: 0 30px 18px 0; font-size: 2rem; letter-spacing: -.05em; }
 .vh-close { position: absolute; top: 12px; right: 12px; font-size: 28px; width: 44px; height: 44px; }
 .vh-dialog .vh-enquire { margin-top: 24px; }
+.vh-contact-modal {
+  width: min(540px, 100% - 24px);
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  line-height: normal;
+  box-shadow: 0 24px 80px #010d2280;
+}
+.vh-contact-modal .vh-close {
+  z-index: 1;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #06183155;
+}
+.vh-contact-modal .vh-close:hover { background: #ffffff21; }
+.vh-contact-modal .vh-form h3 { padding-right: 34px; }
+.vh-contact-modal .vh-fields { row-gap: 14px; margin: 22px 0; }
+.vh-contact-modal .vh-call { margin-top: 20px; padding-top: 18px; }
+@media (prefers-reduced-motion: no-preference) {
+  .vh-contact-modal[open] { animation: vh-contact-in .32s var(--vh-ease); }
+  @keyframes vh-contact-in {
+    from { opacity: 0; transform: translateY(12px); }
+  }
+}
 
 @media (min-aspect-ratio: 2/1) {
   .vh-scene { --vh-photo-width: 127cqh; }
@@ -360,7 +388,7 @@
 }
 @media (max-width: 1000px) {
   .vh-header { height: 54px; }
-  .vh-header .vh-contact { padding: 0 1em; gap: .6em; font-size: .75rem; }
+  .vh-header .vh-contact { padding: 0 1em; gap: .6em; }
   .vh-stats { gap: 9px; top: 16%; width: 10.5vw; }
   .vh-stats dd { font-size: 1.2rem; }
   .vh-stats dt { font-size: .58rem; }
@@ -392,7 +420,7 @@
   .vh-message h1 { font-size: min(4.65vw, 2.5rem); }
   .vh-actions { align-items: center; padding-bottom: 12px; }
   .vh-actions p { font-size: .75rem; width: 49%; text-transform: none; line-height: 1.2; }
-  .vh-actions .vh-enquire { padding: 1em 1.15em; font-size: .76rem; }
+  .vh-actions .vh-enquire { padding: .5em 1.15em; font-size: .76rem; }
   .vh-stats {
     grid-template-columns: repeat(4, 1fr);
     left: var(--vh-inset);
