@@ -1,3 +1,5 @@
+import "../styles/credentials.css";
+
 export default function Credentials() {
   return (
     <div className="vh-credentials">

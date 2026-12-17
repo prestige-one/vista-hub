@@ -1,5 +1,3 @@
-import { countUp } from "./count-up";
-
 // Use the section's existing scroll trigger. Cap the stagger on longer headlines.
 function revealWords(root: Element, delay: number) {
   const words = root.querySelectorAll(".vh-title-word");
@@ -21,7 +19,6 @@ export function initSectionReveals(signal: AbortSignal) {
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   if (reduced.matches || !("IntersectionObserver" in window)) return;
 
-  let finishCounters: (() => void) | undefined;
   const observer = new IntersectionObserver(entries => {
     for (const { target, isIntersecting } of entries) {
       if (target.hasAttribute("data-vh-draw")) {
@@ -32,10 +29,6 @@ export function initSectionReveals(signal: AbortSignal) {
       observer.unobserve(target);
       target.classList.remove("vh-reveal-pending");
       if (target.matches(":focus-within") || reduced.matches) continue;
-      if (target.hasAttribute("data-vh-count")) {
-        finishCounters = countUp(target, 1250, 160);
-        continue;
-      }
       const reveal = target.getAttribute("data-vh-reveal");
       // Fade the map in place so its screen coordinates stay fixed while panning.
       const fadeOnly = reveal === "fade";
@@ -51,14 +44,13 @@ export function initSectionReveals(signal: AbortSignal) {
 
   const drawings = document.querySelectorAll("[data-vh-draw]");
   for (const drawing of drawings) observer.observe(drawing);
-  const blocks = document.querySelectorAll("[data-vh-reveal], [data-vh-count]");
+  const blocks = document.querySelectorAll("[data-vh-reveal]");
   for (const block of blocks) {
     block.classList.add("vh-reveal-pending");
     observer.observe(block);
   }
   function stop() {
     observer.disconnect();
-    finishCounters?.();
     for (const drawing of drawings) drawing.setAttribute("data-vh-draw", "");
     for (const block of blocks) block.classList.remove("vh-reveal-pending");
     reduced.removeEventListener("change", stop);

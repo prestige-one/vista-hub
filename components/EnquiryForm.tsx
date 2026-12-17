@@ -10,6 +10,7 @@ const defaultCountry = countries.find(([code]) => code === "AE")!;
 export default function EnquiryForm({ modal = false }: { modal?: boolean }) {
   const formId = modal ? "vh-contact-enquiry" : "vh-enquiry";
   const phoneId = modal ? "vh-contact-phone" : "vh-phone";
+  const Heading = modal ? "h3" : "h2";
   const titleId = formId + "-title";
   const [country, setCountry] = useState(defaultCountry);
   const [status, setStatus] = useState("");
@@ -57,7 +58,7 @@ export default function EnquiryForm({ modal = false }: { modal?: boolean }) {
 
   return (
     <form className="vh-form" data-vh-reveal={modal ? undefined : "150"} id={formId} action="/api/lead" method="post" onSubmit={submit} aria-busy={state === "sending"} aria-labelledby={titleId} tabIndex={-1}>
-      <h3 id={titleId}>Express your interest!</h3>
+      <Heading id={titleId}>Express your interest!</Heading>
       <p>Premium Grade A Corporate offices in Majan, Dubai.</p>
       <div className="vh-fields">
         <label>Full name

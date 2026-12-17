@@ -61,6 +61,7 @@ test("hero entrance, roof and section typography across screen sizes", async ({p
       const roof = photo.top + .052 * photo.height;
       // The entrance meets the pavement at y=890 in the 2000x1082 photo.
       const entrance = photo.top + (890 / 1082) * photo.height;
+      const formTitleSize = innerWidth >= 740 ? 35 : innerWidth > 565 ? 32 : Math.max(23, Math.min(30, innerWidth * .068));
       const rows = [...document.querySelectorAll(".vh-stops button")];
       return {
         overflow: document.body.scrollWidth > innerWidth,
@@ -69,7 +70,10 @@ test("hero entrance, roof and section typography across screen sizes", async ({p
           entrance < headline.top && actions.top >= headline.bottom && actions.bottom <= innerHeight + 1 &&
           rect(".vh-stats").bottom <= headline.top,
         stops: rows.every(b=>b.scrollWidth<=b.clientWidth+1 && b.scrollHeight<=b.clientHeight+1),
-        titles: [...document.querySelectorAll("main h2")].every(el=>getComputedStyle(el).fontSize==="40px")
+        titles: [...document.querySelectorAll("main h2")].every(el => {
+          const expected = el.id === "vh-enquiry-title" ? formTitleSize : 40;
+          return Math.abs(parseFloat(getComputedStyle(el).fontSize) - expected) < .01;
+        })
       };
     });
     expect(result, width+"x"+height).toEqual({overflow:false, proportions:true, hero:true, stops:true, titles:true});

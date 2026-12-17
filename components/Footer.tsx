@@ -1,10 +1,13 @@
+import Credentials from "./Credentials";
+
 export default function Footer() {
   return (
     <footer className="vh-footer">
       <div className="vh-footer-scene">
+        <img className="vh-footer-panorama" src="/footer/prestige-portfolio.webp" width="1916" height="821" alt="" loading="lazy" decoding="async" />
         <div className="vh-footer-frame">
           <div className="vh-footer-body">
-            <div className="vh-footer-intro" data-vh-reveal="80">
+            <div id="vh-developer" tabIndex={-1} className="vh-footer-intro" data-vh-reveal="80">
               <a href="https://prestigeone.ae/" target="_blank" rel="noopener noreferrer">
                 <img className="vh-footer-logo" src="/footer/prestige-one.webp" width="264" height="51" alt="Prestige One Developments" loading="lazy" />
               </a>
@@ -50,10 +53,7 @@ export default function Footer() {
               </nav>
             </div>
           </div>
-          <div className="vh-footer-mural" aria-hidden="true">
-            <div className="vh-footer-word" data-vh-reveal="180">VISTA HUB</div>
-            <img className="vh-footer-building" data-vh-reveal="100" src="/hero/vista-hub.webp" width="2000" height="1082" alt="" loading="lazy" decoding="async" />
-          </div>
+          <Credentials />
         </div>
       </div>
       <div className="vh-footer-bottom">

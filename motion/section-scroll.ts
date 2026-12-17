@@ -29,11 +29,9 @@ function stops(sections: HTMLElement[]) {
 
 export function initSectionScroll(signal: AbortSignal) {
   const sections = Array.from(document.querySelectorAll<HTMLElement>(
-    ".vh-hero, .vh-standard, .vh-explorer, .vh-partners, .vh-amenities"
+    ".vh-hero, .vh-standard, .vh-explorer, .vh-partners, .vh-amenities, .vh-dev, .vh-footer"
   ));
-  const developer = document.querySelector<HTMLElement>(".vh-dev");
-  const brands = document.querySelector<HTMLElement>(".vh-credentials");
-  if (!sections.length || !developer || !brands) return;
+  if (!sections.length) return;
 
   let tween: gsap.core.Tween | undefined;
   let lastWheel = -Infinity;
@@ -77,21 +75,14 @@ export function initSectionScroll(signal: AbortSignal) {
     const list = target.closest(".vh-stops");
     if (list && (direction > 0 ? list.scrollTop + list.clientHeight < list.scrollHeight - 1 : list.scrollTop > 1)) return;
 
-    const boundary = developer.getBoundingClientRect().top;
     const end = document.documentElement.scrollHeight - window.innerHeight;
-    const pastForm = boundary < -tolerance;
-    const nearBrands = brands.getBoundingClientRect().top <= window.innerHeight - 48;
-    // Keep the form free to scroll until the brand strip comes into view.
-    if (direction > 0) {
-      if (window.scrollY >= end - tolerance || (boundary <= tolerance && !nearBrands)) return;
-    } else if (window.scrollY <= tolerance || (pastForm && !nearBrands)) return;
+    if (direction > 0 ? window.scrollY >= end - tolerance : window.scrollY <= tolerance) return;
 
     event.preventDefault();
     delta += event.deltaMode === WheelEvent.DOM_DELTA_PIXEL ? event.deltaY : direction * wheelThreshold;
     if (Math.abs(delta) < wheelThreshold) return;
 
     const points = stops(sections);
-    points.push(Math.min(window.scrollY + boundary, end), end);
     // A hash link can leave the viewport at the section edge instead of the centred stop.
     const ordered = direction > 0 ? points : points.reverse();
     const destination = ordered.find(y => direction * (y - window.scrollY) > 100) ??
@@ -101,7 +92,7 @@ export function initSectionScroll(signal: AbortSignal) {
     consumed = true;
     document.documentElement.classList.add("vh-scrolling");
     tween = gsap.to(window, {
-      scrollTo: { y: destination, autoKill: true },
+      scrollTo: { y: Math.min(destination, end), autoKill: true },
       duration: 1.25,
       ease: "power2.inOut",
       onComplete: finish,

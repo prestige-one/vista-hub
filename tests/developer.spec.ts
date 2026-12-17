@@ -37,24 +37,40 @@ test("the dial picker lists every flag and supports mobile, search and keyboard 
   await expect(button).toHaveText("+44");
 });
 
-test("content rises once and developer counters finish with their original values", async ({ page }) => {
+test("the centred enquiry reveals once and the footer owns the credentials and panorama", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
   await expect(page.locator(".vh-hero [data-vh-reveal]")).toHaveCount(0);
-  const bio = page.locator(".vh-bio");
-  const figures = page.locator(".vh-figures");
-  const reveal = () => figures.evaluate(el => el.scrollIntoView({ behavior: "instant", block: "center" }));
-  await expect(bio).toHaveCSS("opacity", "0");
+  const form = page.locator("#vh-enquiry");
+  const reveal = () => form.evaluate(el => el.scrollIntoView({ behavior: "instant", block: "center" }));
+  await expect(form).toHaveCSS("opacity", "0");
   await reveal();
-  await expect.poll(() => bio.evaluate(el => el.getAnimations().length)).toBe(1);
-  const units = figures.locator('[data-vh-value="6000"]');
-  await expect(units).not.toHaveText("6,000");
-  await expect(figures.locator("dt")).toHaveText(["20 Years", "30+", "6,000+", "21+"]);
-  await expect(bio).toHaveCSS("opacity", "1");
-  await page.evaluate(() => scrollTo({top:0, behavior:"instant"}));
-  await page.waitForTimeout(150);
+  await expect.poll(() => form.evaluate(el => el.getAnimations().length)).toBe(1);
+  await expect(form).toHaveCSS("opacity", "1");
+  await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+  await expect(form).not.toBeInViewport();
   await reveal();
-  await page.waitForTimeout(250);
-  await expect(units).toHaveText("6,000", {timeout: 200});
-  expect(await bio.evaluate(el => el.getAnimations().length)).toBe(0);
+  await expect(form).toBeInViewport();
+  expect(await form.evaluate(el => el.getAnimations().length)).toBe(0);
+
+  const footer = page.getByRole("contentinfo");
+  await expect(footer.locator(".vh-logos img")).toHaveCount(3);
+  await expect(footer.locator(".vh-awards-list article")).toHaveCount(2);
+  const panorama = footer.locator(".vh-footer-panorama");
+  await panorama.scrollIntoViewIfNeeded();
+  await panorama.evaluate(el => (el as HTMLImageElement).decode());
+  await expect(panorama).toHaveCSS("opacity", "0.1");
+  for (const width of [390, 768, 1024, 1366, 1920]) {
+    await page.setViewportSize({ width, height: 844 });
+    const box = (await form.boundingBox())!;
+    expect(Math.abs(box.x * 2 + box.width - width)).toBeLessThan(1);
+    expect(box.width).toBeLessThanOrEqual(688);
+    const image = (await panorama.boundingBox())!;
+    expect(Math.abs(image.x * 2 + image.width - width)).toBeLessThan(1);
+    expect(image.width).toBeCloseTo(Math.min(1000, Math.max(Math.min(width * .92, 640), width * .64)), 1);
+    expect(await footer.evaluate(el => el.scrollWidth)).toBe(width);
+    const legal = (await footer.getByRole("navigation", { name: "Legal" }).boundingBox())!;
+    const controls = (await page.locator(".vh-page-controls").boundingBox())!;
+    expect(legal.x + legal.width).toBeLessThan(controls.x);
+  }
 });

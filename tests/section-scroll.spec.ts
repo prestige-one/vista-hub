@@ -13,7 +13,7 @@ async function expectTop(page: Page, selector: string) {
   expect(Math.abs(y)).toBeLessThan(2);
 }
 
-test("desktop wheel visits each section once, then scrolls freely through the form", async ({ page }) => {
+test("desktop wheel visits each section once through enquiry and footer", async ({ page }) => {
   await page.goto("/");
   await page.mouse.move(720, 360);
   await page.waitForLoadState("networkidle");
@@ -34,16 +34,13 @@ test("desktop wheel visits each section once, then scrolls freely through the fo
   await expect(page.locator(".vh-amenities-heading")).toBeInViewport({ratio:.99});
   await expect(page.locator(".vh-motion-navigation")).toBeInViewport({ratio:.99});
   await scrollStep(page, 100);
-  await expectTop(page, ".vh-dev");
-  const start = await page.evaluate(() => scrollY);
-  await page.mouse.wheel(0, 100);
-  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(start + 60);
-  await expect(page.locator("html")).not.toHaveClass(/vh-scrolling/);
-  await expect(page.locator(".vh-credentials")).toBeInViewport();
+  await expect(page.locator("#vh-enquiry")).toBeInViewport({ ratio: .99 });
+  await page.mouse.move(200, 350);
   await scrollStep(page, 100);
-  await expect(page.locator(".vh-footer-bottom")).toBeInViewport({ratio:.99});
+  await expect(page.locator(".vh-credentials")).toBeInViewport({ ratio: .99 });
+  await expect(page.locator(".vh-footer-bottom")).toBeInViewport({ ratio: .99 });
   await scrollStep(page, -100);
-  await expectTop(page, ".vh-dev");
+  await expect(page.locator("#vh-enquiry")).toBeInViewport({ ratio: .99 });
   await page.locator(".vh-page-top").click();
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
 });
@@ -52,7 +49,15 @@ test("wheel up, modal, cancellation and reduced motion respect native scrolling"
   await page.goto("/");
   await page.waitForLoadState("networkidle");
   await page.locator(".vh-contact").click();
+  await expect(page.locator(".vh-contact-modal")).toHaveCSS("opacity", "1");
+  // mouse.wheel can return before Chromium dispatches the event. Keep the dialog open through that frame.
+  const wheelHandled = page.evaluate(() => new Promise<void>(resolve => {
+    window.addEventListener("wheel", () => requestAnimationFrame(() => resolve()), { once: true, capture: true });
+  }));
   await page.mouse.wheel(0, 100);
+  await wheelHandled;
+  await expect(page.locator("html")).not.toHaveClass(/vh-scrolling/);
+  await expectTop(page, ".vh-hero");
   await page.keyboard.press("Escape");
   await expect(page.locator(".vh-dialog")).toBeHidden();
   await expectTop(page, ".vh-hero");
