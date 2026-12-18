@@ -29,7 +29,7 @@ test("touch swipes scroll the page and pan the map horizontally", async ({ brows
 });
 
 test("pin selection follows the visible area", async ({ page }) => {
-  await page.goto("/#vh-location");
+  await page.goto("/#location");
   await expect(page.locator(".vh-marker")).toHaveCount(10);
   await page.locator(".vh-marker").nth(8).click();
   await expect(page.locator(".vh-arrival h3")).toHaveText("Dubai International Airport");
@@ -71,7 +71,8 @@ test("hero entrance, roof and section typography across screen sizes", async ({p
           rect(".vh-stats").bottom <= headline.top,
         stops: rows.every(b=>b.scrollWidth<=b.clientWidth+1 && b.scrollHeight<=b.clientHeight+1),
         titles: [...document.querySelectorAll("main h2")].every(el => {
-          const expected = el.id === "vh-enquiry-title" ? formTitleSize : 40;
+          const expected = el.id === "vh-enquiry-title" ? formTitleSize :
+            el.id === "vh-interiors-title" ? Math.min(40, innerWidth * .09) : 40;
           return Math.abs(parseFloat(getComputedStyle(el).fontSize) - expected) < .01;
         })
       };

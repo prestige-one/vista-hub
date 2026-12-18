@@ -3,16 +3,16 @@ import MobileMenu from "./MobileMenu";
 function NavigationLinks() {
   return (
     <>
-      <a href="#vh-location">Location</a>
+      <a href="#location">Location</a>
       <button type="button" data-vh-panel="offices" aria-haspopup="dialog">Offices</button>
-      <a href="#vh-amenities">Amenities</a>
+      <a href="#amenities">Amenities</a>
     </>
   );
 }
 
 export default function Hero() {
   return (
-    <section className="vh-hero" aria-label="Vista Hub" id="vh-home">
+    <section className="vh-hero" aria-label="Vista Hub" id="home">
       <div className="vh-view" aria-hidden="true">
         <div className="vh-scene">
           <div className="vh-photo">
@@ -24,7 +24,7 @@ export default function Hero() {
         </div>
       </div>
       <header className="vh-header">
-        <a className="vh-logo" href="#vh-home">Vista Hub</a>
+        <a className="vh-logo" href="#home">Vista Hub</a>
         <nav className="vh-nav" aria-label="Main navigation"><NavigationLinks /></nav>
         <button type="button" className="vh-contact" data-vh-panel="contact" aria-haspopup="dialog">
           Contact
@@ -47,7 +47,7 @@ export default function Hero() {
         <h1><span><span>Grade A</span></span> <span><span>offices for</span></span> <span><span>those who</span></span> <span><span>lead</span></span></h1>
       </div>
       <div className="vh-actions">
-        <a className="vh-enquire" href="#vh-enquiry">Enquire now</a>
+        <a className="vh-enquire" href="#enquiry">Enquire now</a>
         <p>Freehold offices in Majan, Dubai, by Prestige One Developments in collaboration with Drake &amp; Scull International.</p>
       </div>
     </section>

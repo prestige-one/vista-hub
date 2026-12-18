@@ -74,7 +74,7 @@
 
 .vh-partners h2 { max-width: 24em; line-height: 1.16; }
 .vh-partners .vh-intro-copy { max-width: 58ch; margin-top: 22px; line-height: 1.58; }
-.vh-partners + .vh-amenities { padding-top: 100px; }
+.vh-partners .vh-char-slide { display: block; }
 .vh-partner-open {
   display: inline-flex;
   align-items: center;

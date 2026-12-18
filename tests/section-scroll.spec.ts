@@ -13,7 +13,7 @@ async function expectTop(page: Page, selector: string) {
   expect(Math.abs(y)).toBeLessThan(2);
 }
 
-test("desktop wheel snaps through the map and releases downward scrolling there", async ({ page }) => {
+test("desktop wheel snaps to partners and scrolls freely toward the slider", async ({ page }) => {
   await page.goto("/");
   await page.mouse.move(720, 360);
   await page.waitForLoadState("networkidle");
@@ -28,11 +28,15 @@ test("desktop wheel snaps through the map and releases downward scrolling there"
   await page.mouse.move(830, 340, { steps: 6 });
   await page.mouse.up();
   await expectTop(page, ".vh-explorer");
+  await scrollStep(page, 100);
+  await expectTop(page, ".vh-partners");
   await expectNativeWheel(page, 100);
   await expectNativeWheel(page, -100);
-  await expectTop(page, ".vh-explorer");
   // Start a new gesture after the native trackpad momentum window.
   await page.waitForTimeout(220);
+  await expectTop(page, ".vh-partners");
+  await scrollStep(page, -100);
+  await expectTop(page, ".vh-explorer");
   await scrollStep(page, -100);
   await expectTop(page, ".vh-standard");
 });
@@ -45,27 +49,39 @@ async function expectNativeWheel(page: Page, delta: number) {
   await expect(page.locator("html")).not.toHaveClass(/vh-scrolling/);
 }
 
-test("short laptop screens keep a tall slider and scroll freely below the map", async ({ page }) => {
+test("native scrolling through the slider and enquiry form after partners", async ({ page }) => {
   await page.goto("/");
   await page.waitForLoadState("networkidle");
-  for (const [width, height] of [[1024, 640], [1280, 720], [1366, 768], [1440, 900]]) {
+  for (const [width, height] of [[1024, 640], [1280, 720], [1366, 768], [1440, 900], [1920, 1080]]) {
     await page.setViewportSize({ width, height });
     await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
     const slider = page.locator(".vh-motion");
+    await page.locator(".vh-partners").evaluate(el => el.scrollIntoView({ block: "start", behavior: "instant" }));
+    await expect(page.locator(".vh-partner-open")).toBeInViewport({ ratio: .99 });
+    await page.mouse.move(width / 2, height / 2);
+    await expectNativeWheel(page, 100);
+    await expectNativeWheel(page, 80);
+    await page.locator("#interiors").evaluate(el => el.scrollIntoView({ block: "start", behavior: "instant" }));
+    await expectNativeWheel(page, 100);
+    await expectNativeWheel(page, -100);
     await slider.evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
     const box = (await slider.boundingBox())!;
-    expect(box.height).toBeGreaterThanOrEqual(height * .75);
+    expect(box.height).toBeGreaterThanOrEqual(Math.min(height * .75, 720));
     await expect(slider).toBeInViewport({ ratio: .99 });
     await expect(page.locator(".vh-motion-navigation")).toBeInViewport({ ratio: .99 });
-    await page.mouse.move(width / 2, height / 2);
     await expectNativeWheel(page, 100);
     await expectNativeWheel(page, -100);
   }
   await page.mouse.move(180, 350);
-  for (const selector of [".vh-partners", ".vh-dev", ".vh-footer"]) {
-    await page.locator(selector).evaluate(el => el.scrollIntoView({ block: "start", behavior: "instant" }));
-    await expectNativeWheel(page, -100);
+  const developer = page.locator(".vh-dev");
+  for (const [width, height] of [[1280, 720], [1920, 1080]]) {
+    await page.setViewportSize({ width, height });
+    await developer.evaluate(el => window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - innerHeight * .7, behavior: "instant" }));
+    await page.waitForTimeout(220);
     await expectNativeWheel(page, 100);
+    await developer.evaluate(el => el.scrollIntoView({ block: "start", behavior: "instant" }));
+    await expectNativeWheel(page, 100);
+    await expectNativeWheel(page, -100);
   }
   await page.locator(".vh-page-top").click();
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);

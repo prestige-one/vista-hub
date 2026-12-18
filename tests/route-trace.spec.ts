@@ -4,7 +4,7 @@ import roads from "../motion/roads.json";
 test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: "no-preference" });
 
 test("mobile routes draw one continuous line and restart at Vista Hub on a new selection", async ({page}) => {
-  await page.goto("/#vh-location");
+  await page.goto("/#location");
   const map = page.locator(".vh-map");
   await map.evaluate(el => el.scrollIntoView({ behavior: "instant", block: "center" }));
   await expect(map).toHaveAttribute("data-vh-ready", "true");
@@ -46,7 +46,7 @@ test("mobile routes draw one continuous line and restart at Vista Hub on a new s
 });
 
 test("tapping a map pin shows its card and continues to the next destination", async ({page}) => {
-  await page.goto("/#vh-location");
+  await page.goto("/#location");
   const map = page.locator(".vh-map");
   await map.evaluate(el => el.scrollIntoView({ behavior: "instant", block: "center" }));
   await expect(map).toHaveAttribute("data-vh-ready", "true");

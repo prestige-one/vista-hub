@@ -40,7 +40,7 @@ test("cookie descriptions reset on open and only explicit choices persist", asyn
 
 test("mobile page tools leave credits accessible and return to the top", async ({page}) => {
   await page.setViewportSize({width: 320, height: 568});
-  await page.goto("/#vh-location");
+  await page.goto("/#location");
   const top = page.getByRole("button", {name:"Back to top"});
   await expect(top).toBeVisible();
   const credits = page.locator(".vh-credits");

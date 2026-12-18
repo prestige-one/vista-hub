@@ -3,7 +3,7 @@ import { countries } from "../lib/countries";
 
 test("the dial picker lists every flag and supports mobile, search and keyboard selection", async ({ page }) => {
   await page.setViewportSize({width: 390, height: 844});
-  await page.goto("/#vh-enquiry");
+  await page.goto("/#enquiry");
   const button = page.locator(".vh-dial");
   const picker = page.locator(".vh-country-menu");
   await button.click();
@@ -41,7 +41,7 @@ test("the centred enquiry reveals once and the footer owns the credentials and p
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
   await expect(page.locator(".vh-hero [data-vh-reveal]")).toHaveCount(0);
-  const form = page.locator("#vh-enquiry");
+  const form = page.locator("#enquiry");
   const reveal = () => form.evaluate(el => el.scrollIntoView({ behavior: "instant", block: "center" }));
   await expect(form).toHaveCSS("opacity", "0");
   await reveal();
@@ -54,12 +54,14 @@ test("the centred enquiry reveals once and the footer owns the credentials and p
   expect(await form.evaluate(el => el.getAnimations().length)).toBe(0);
 
   const footer = page.getByRole("contentinfo");
+  await expect(form.getByRole("heading")).toHaveText("Express your interest");
+  await expect(footer.locator(".vh-footer-bottom a")).toHaveText(["Terms & Conditions", "Privacy Policy"]);
   await expect(footer.locator(".vh-logos img")).toHaveCount(3);
   await expect(footer.locator(".vh-awards-list article")).toHaveCount(2);
   const panorama = footer.locator(".vh-footer-panorama");
   await panorama.scrollIntoViewIfNeeded();
   await panorama.evaluate(el => (el as HTMLImageElement).decode());
-  await expect(panorama).toHaveCSS("opacity", "0.1");
+  await expect(panorama).toHaveCSS("opacity", "0.15");
   for (const width of [390, 768, 1024, 1366, 1920]) {
     await page.setViewportSize({ width, height: 844 });
     const box = (await form.boundingBox())!;

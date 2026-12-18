@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 test("only the closing phrase slides in, then Vista Hub shimmers in view", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
-  const heading = page.locator("#vh-partners h2");
+  const heading = page.locator("#partners h2");
   const phrase = heading.locator(".vh-char-slide");
   await expect(phrase).toHaveAttribute("data-vh-ready", "");
   await expect(phrase).toHaveCSS("opacity", "0");
@@ -14,7 +14,7 @@ test("only the closing phrase slides in, then Vista Hub shimmers in view", async
   await expect(phrase.locator(".vh-char-word > span").first()).toHaveCSS("animation-name", "vh-char-slide-in");
   await expect(phrase).toHaveAttribute("data-vh-phase", "complete");
   await expect(heading).toHaveCSS("opacity", "1");
-  await expect(phrase).toHaveText("Vista Hub is where that presence finds its address.");
+  await expect(phrase).toHaveText("Vista Hub is where that presence finds its address");
   await expect(page.locator(".vh-char-word")).toHaveCount(0);
   const highlight = phrase.locator(".vh-text-shimmer");
   await expect(highlight).toHaveText("Vista Hub");
@@ -28,7 +28,7 @@ test("only the closing phrase slides in, then Vista Hub shimmers in view", async
 
 test("mobile reduced motion keeps both sentences readable and preserves the light blue", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/#vh-partners");
+  await page.goto("/#partners");
   const phrase = page.locator(".vh-char-slide");
   await expect(page.locator(".vh-facade-roof")).toHaveCSS("animation-name", "none");
   await expect(phrase).toHaveCSS("opacity", "1");

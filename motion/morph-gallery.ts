@@ -19,6 +19,8 @@ export default function initMorphGallery(root: HTMLElement, signal: AbortSignal)
   let active = Math.max(0, spaces.findIndex(item => item.id === frame.dataset.vhSlide));
   let visible = false, busy = false;
   let timer = 0;
+  let pendingSteps = 0;
+  let fade: Animation | undefined;
   let finish: (() => void) | undefined;
   let touch: { id: number; x: number; y: number } | undefined;
   const setProgress = () => { progress.style.width = (active + 1) / spaces.length * 100 + "%"; };
@@ -33,14 +35,20 @@ export default function initMorphGallery(root: HTMLElement, signal: AbortSignal)
     timer = window.setInterval(() => move(1), 4000);
   }
 
-  function setBusy(value: boolean) {
-    busy = value;
-    controls.forEach(button => button.setAttribute("aria-disabled", String(value)));
+  function settle() {
+    busy = false;
+    finish = undefined;
+    fade = undefined;
+    if (!pendingSteps || signal.aborted) return;
+    const steps = pendingSteps;
+    pendingSteps = 0;
+    void move(steps);
   }
 
   async function move(step: number) {
     if (busy || signal.aborted) return;
-    setBusy(true);
+    busy = true;
+    const direction = Math.sign(step);
     const index = (active + step + spaces.length) % spaces.length;
     const item = spaces[index];
     const next = new Image();
@@ -52,7 +60,7 @@ export default function initMorphGallery(root: HTMLElement, signal: AbortSignal)
       await next.decode();
     } catch {
       if (!next.naturalWidth) {
-        if (!signal.aborted) setBusy(false);
+        settle();
         return;
       }
     }
@@ -60,7 +68,6 @@ export default function initMorphGallery(root: HTMLElement, signal: AbortSignal)
 
     const current = frame.querySelector("img")!;
     let raf = 0;
-    let fade: Animation | undefined;
     finish = () => {
       cancelAnimationFrame(raf);
       fade?.cancel();
@@ -69,8 +76,7 @@ export default function initMorphGallery(root: HTMLElement, signal: AbortSignal)
       canvas.hidden = true;
       renderer?.releasePhotos();
       root.removeAttribute("data-moving");
-      setBusy(false);
-      finish = undefined;
+      settle();
     };
     active = index;
     title.textContent = item.title;
@@ -81,12 +87,12 @@ export default function initMorphGallery(root: HTMLElement, signal: AbortSignal)
       return;
     }
 
-    root.style.setProperty("--vh-motion-direction", String(step));
+    root.style.setProperty("--vh-motion-direction", String(direction));
     root.setAttribute("data-moving", "");
     let ready = false;
     try {
       if (renderer === undefined) renderer = createMorphRenderer(canvas);
-      ready = renderer?.prepare(current, next, step) ?? false;
+      ready = renderer?.prepare(current, next, direction) ?? false;
     } catch {
       // Browsers can deny GPU access even when the WebGL API exists.
       ready = false;
@@ -97,23 +103,32 @@ export default function initMorphGallery(root: HTMLElement, signal: AbortSignal)
       frame.append(next);
       fade = next.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 680, easing: "ease-in-out" });
       fade.onfinish = finish;
+      if (pendingSteps) fade.playbackRate = 4;
       return;
     }
 
-    const start = performance.now();
+    let previous = performance.now();
+    let t = 0;
     canvas.hidden = false;
     const draw = (now: number) => {
-      const t = Math.max(0, (now - start) / MORPH_DURATION_MS);
+      // Complete the current blend quickly when another slide was requested.
+      t += Math.max(0, now - previous) / (pendingSteps ? 180 : MORPH_DURATION_MS);
+      previous = now;
       if (t >= 1) return finish?.();
       renderer!.draw(t);
       raf = requestAnimationFrame(draw);
     };
-    draw(start);
+    draw(previous);
   }
 
   function navigate(step: number) {
-    if (busy) return;
     syncAutoplay();
+    if (busy) {
+      // Count manual steps during image decoding or autoplay without stacking animations.
+      pendingSteps = (pendingSteps + step) % spaces.length;
+      if (fade) fade.playbackRate = 4;
+      return;
+    }
     void move(step);
   }
 

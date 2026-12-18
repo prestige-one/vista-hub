@@ -28,15 +28,16 @@ test("static hero, dialogs and navigation", async ({page}) => {
   await expect(page.locator(".vh-contact")).toBeFocused();
   await page.locator(".vh-nav button").click();
   await page.locator("dialog a").click();
-  await expect(page.locator("#vh-enquiry")).toBeInViewport();
+  await expect(page.locator("#enquiry")).toBeInViewport();
   await page.locator(".vh-partner-open").click();
   await expect(page.locator("dialog")).toContainText("Drake & Scull International");
   await page.locator(".vh-close").click();
   await page.setViewportSize({width:390,height:844});
   await page.locator(".vh-menu").click();
   await page.locator(".vh-mobile-nav a").last().click();
-  await expect(page.locator("#vh-amenities")).toBeInViewport();
+  await expect(page.locator("#amenities")).toBeInViewport();
   await expect(page.locator("dialog")).toBeHidden();
+  await expect(page.locator('a[href^="#vh-"]')).toHaveCount(0);
   const missing = await page.locator('a[href^="#"]').evaluateAll(links => links.filter(el => !document.getElementById(el.getAttribute("href")!.slice(1))).length);
   expect(missing).toBe(0);
 });
@@ -49,8 +50,9 @@ test("header contact captures leads independently of the page form", async ({pag
   });
   await page.setViewportSize({width:390,height:844});
   await page.locator(".vh-contact").click();
-  const modal = page.getByRole("dialog", {name:"Express your interest!"});
+  const modal = page.getByRole("dialog", {name:"Express your interest", exact:true});
   await expect(modal).toBeInViewport();
+  expect(await modal.evaluate(el => getComputedStyle(el, "::backdrop").backdropFilter)).toContain("blur(");
   await modal.locator(".vh-submit").click();
   await expect(modal.getByLabel("Full name")).toBeFocused();
   await modal.getByLabel("Full name").fill("Vista QA");
@@ -61,7 +63,9 @@ test("header contact captures leads independently of the page form", async ({pag
   await expect(modal.locator(".vh-dial")).toContainText("+94");
   await modal.getByLabel("Phone number").fill("0712345678");
   await modal.getByLabel("I'm interested in").selectOption("Retail space");
-  await modal.getByLabel("I am a").selectOption("Investor");
+  const role = modal.getByLabel("I am a");
+  await expect(role.locator("option")).toHaveText(["Business owner", "Investor", "Broker"]);
+  await role.selectOption("Investor");
   await modal.locator(".vh-submit").click();
   await expect(modal.getByRole("status")).toContainText("Thank you");
   expect(leads).toEqual([{
@@ -70,8 +74,8 @@ test("header contact captures leads independently of the page form", async ({pag
   }]);
   await modal.getByRole("button", {name:"Close", exact:true}).click();
   await expect(page.locator(".vh-contact")).toBeFocused();
-  await expect(page.locator("#vh-enquiry .vh-dial")).toContainText("+971");
-  await expect(page.locator("#vh-enquiry .vh-submit")).toBeEnabled();
+  await expect(page.locator("#enquiry .vh-dial")).toContainText("+971");
+  await expect(page.locator("#enquiry .vh-submit")).toBeEnabled();
 });
 
 test("mobile menu opens below the header and closes on navigation or dismissal", async ({page}) => {
@@ -142,12 +146,14 @@ for (const [width,height] of [[390,844],[820,1180],[1366,768],[2560,1440]]) {
     if (width >= 768) expect(bounds.height).toBe(width <= 1000 ? height : Math.min(height,1080));
     await page.locator(".vh-marker").first().hover();
     await expect(map).not.toHaveClass(/vh-arrived/);
+    await expect(page.locator(".vh-stops")).not.toContainText(/\bkm\b/i);
     for (const [i,d] of destinations.entries()) {
       await page.locator(".vh-stops button").nth(i).click();
       await expect(map).toHaveClass(/vh-arrived/);
       await expect(page.locator(".vh-arrival h3")).toHaveText(d.name);
-      await expect(page.locator(".vh-min")).toHaveText(String(d.minutes));
-      await expect(page.locator(".vh-km")).toHaveText(d.km.toFixed(1));
+      await expect(page.locator(".vh-stops strong").nth(i)).toHaveText(d.minutes + " min");
+      await expect(page.locator(".vh-marker").nth(i)).toHaveAttribute("aria-label", d.name + ", " + d.minutes + " min");
+      await expect(page.locator(".vh-numbers")).toHaveText(d.minutes + " min");
       await expect(page.locator(".vh-arrival")).toBeInViewport({ratio:0.98});
     }
     await page.locator(".vh-tilt").click();
@@ -194,7 +200,9 @@ test("validation, dial code, error recovery and successful lead", async ({page,r
   await expect(page.locator("#vh-phone")).toBeFocused();
   await page.locator("#vh-phone").fill("0712345678");
   await page.locator('[name="interest"]').selectOption("Retail space");
-  await page.locator('[name="role"]').selectOption("Investor");
+  const role = page.locator("#enquiry").getByLabel("I am a");
+  await expect(role.locator("option")).toHaveText(["Business owner", "Investor", "Broker"]);
+  await role.selectOption("Broker");
   await page.locator(".vh-submit").click();
   await expect(page.locator(".vh-form-status")).toContainText("could not send");
   await page.locator('[name="email"]').fill("qa@example.test");
@@ -204,7 +212,7 @@ test("validation, dial code, error recovery and successful lead", async ({page,r
   const result = await request.get("http://127.0.0.1:3377/");
   expect(await result.json()).toMatchObject({
     project_interest:"Vista Hub", email:"qa@example.test", phone:"+94712345678", interest:"Retail space",
-    role:"Investor", source:"http://127.0.0.1:3376/?utm_source=qa"
+    role:"Broker", source:"http://127.0.0.1:3376/?utm_source=qa"
   });
 });
 

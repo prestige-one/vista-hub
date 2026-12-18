@@ -6,14 +6,14 @@ import EnquiryForm from "./EnquiryForm";
 
 const panels = {
   partnership: {
-    title: "Two legacies. One vision.",
+    title: "Two legacies, one vision",
     body: <p className="vh-partner-story">The development vision of Prestige One Developments meets the engineering heritage of Drake &amp; Scull International. A shared commitment to architectural distinction, quality and enduring value.</p>
   },
   offices: {
     title: "Offices",
     body: <>
       <p>Vista Hub offers 49 commercial units in Majan, Dubai. The Grade A offices feature freehold ownership, 4-5 metre ceilings and private balconies.</p>
-      <a className="vh-enquire" href="#vh-enquiry">Enquire now</a>
+      <a className="vh-enquire" href="#enquiry">Enquire now</a>
     </>
   },
   cookies: { title: null, body: <CookiePreferences /> },

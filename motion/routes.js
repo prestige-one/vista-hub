@@ -39,7 +39,7 @@ export default function initRoutes(root, signal) {
     const marker = document.createElement('button');
     marker.type = 'button';
     marker.className = 'vh-marker';
-    marker.setAttribute('aria-label', data.name + ', ' + data.minutes + ' min, ' + data.km.toFixed(1) + ' km');
+    marker.setAttribute('aria-label', data.name + ', ' + data.minutes + ' min');
     on(marker, 'click', () => choose(i));
     on(marker, 'focus', () => {
       if (marker.matches(':focus-visible')) previewPin(i);
@@ -152,7 +152,6 @@ export default function initRoutes(root, signal) {
   function fillCard(route) {
     arrival.style.setProperty('--vh-photo', 'url("' + route.photo + '")');
     arrival.querySelector('h2, h3').textContent = route.name;
-    arrival.querySelector('.vh-km').textContent = route.km.toFixed(1);
     arrival.querySelector('.vh-min').textContent = route.minutes;
   }
 

@@ -1,7 +1,7 @@
 import { test, expect, type Page } from "@playwright/test";
 
 async function openGallery(page: Page) {
-  await page.goto("/#vh-amenities");
+  await page.goto("/#amenities");
   const gallery = page.locator(".vh-motion");
   await gallery.evaluate(node => node.scrollIntoView({ block: "center", behavior: "instant" }));
   await expect(gallery.locator(".vh-morph-canvas")).toHaveCount(1);
@@ -12,7 +12,7 @@ async function openGallery(page: Page) {
 
 test("credits are readable for five visible seconds, then reopen on demand", async ({page}) => {
   await page.setViewportSize({width:390, height:844});
-  await page.goto("/#vh-location");
+  await page.goto("/#location");
   const credits = page.locator(".vh-credits");
   await page.locator(".vh-map").evaluate(el=>el.scrollIntoView({behavior:"instant"}));
   await expect(page.locator(".vh-marker")).toHaveCount(10);
@@ -46,6 +46,35 @@ test("touch navigation, wraparound, keyboard and reduced motion", async ({page})
   await gallery.dispatchEvent("pointerup",{...gesture,clientX:100});
   await expect(heading).toHaveText("Prestige Fitness");
   await expect(gallery.locator("canvas")).toBeHidden();
+  await expect(gallery.locator("img")).toHaveCount(1);
+});
+
+test("stationary pointer clicks work during manual transitions and autoplay", async ({ page }) => {
+  const gallery = await openGallery(page);
+  const frame = gallery.locator(".vh-motion-frame");
+  const heading = gallery.locator("h3");
+  const pointAt = async (label: string) => {
+    const box = (await gallery.getByLabel(label).boundingBox())!;
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  };
+  // Raw down/up events keep the pointer still and do not wait for an enabled button.
+  const click = async () => {
+    await page.mouse.down();
+    await page.mouse.up();
+  };
+  await pointAt("Next amenity");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await click();
+  await expect(heading).toHaveText("Prestige Fitness");
+  await click();
+  await expect(frame).toHaveAttribute("data-vh-slide", "wellness-area");
+  await pointAt("Prev amenity");
+  await click();
+  await expect(frame).toHaveAttribute("data-vh-slide", "prestige-fitness");
+  await expect(heading).toHaveText("Wellness Area", { timeout: 6500 });
+  await click();
+  await expect(heading).toHaveText("Prestige Fitness", { timeout: 3000 });
+  await expect(frame).toHaveAttribute("data-vh-slide", "prestige-fitness");
   await expect(gallery.locator("img")).toHaveCount(1);
 });
 

@@ -347,6 +347,11 @@
 .vh-dialog h2 { margin: 0 30px 18px 0; font-size: 2rem; letter-spacing: -.05em; }
 .vh-close { position: absolute; top: 12px; right: 12px; font-size: 28px; width: 44px; height: 44px; }
 .vh-dialog .vh-enquire { margin-top: 24px; }
+.vh-contact-modal::backdrop {
+  background: rgb(0 8 22 / 78%);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
 .vh-contact-modal {
   width: min(540px, 100% - 24px);
   max-height: calc(100dvh - 24px);
@@ -356,7 +361,7 @@
   border: 0;
   border-radius: 10px;
   line-height: normal;
-  box-shadow: 0 24px 80px #010d2280;
+  box-shadow: 0 0 0 1px #9adcff66, 0 28px 80px #000a, 0 0 52px #268bd52b;
 }
 .vh-contact-modal .vh-close {
   z-index: 1;

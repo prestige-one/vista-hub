@@ -7,7 +7,7 @@ export default function Footer() {
         <img className="vh-footer-panorama" src="/footer/prestige-portfolio.webp" width="1916" height="821" alt="" loading="lazy" decoding="async" />
         <div className="vh-footer-frame">
           <div className="vh-footer-body">
-            <div id="vh-developer" tabIndex={-1} className="vh-footer-intro" data-vh-reveal="80">
+            <div id="developer" tabIndex={-1} className="vh-footer-intro" data-vh-reveal="80">
               <a href="https://prestigeone.ae/" target="_blank" rel="noopener noreferrer">
                 <img className="vh-footer-logo" src="/footer/prestige-one.webp" width="264" height="51" alt="Prestige One Developments" loading="lazy" />
               </a>
@@ -40,16 +40,16 @@ export default function Footer() {
             <div className="vh-footer-nav" data-vh-reveal="140">
               <nav aria-label="Explore Vista Hub">
                 <h3>Explore Vista Hub</h3>
-                <a href="#vh-home">Overview</a>
-                <a href="#vh-location">Location</a>
-                <button type="button" data-vh-panel="offices" aria-haspopup="dialog">Offices</button>
-                <a href="#vh-amenities">Amenities</a>
+                <a href="#home">Overview</a>
+                <a href="#location">Location</a>
+                <a href="#interiors">Offices</a>
+                <a href="#amenities">Amenities</a>
               </nav>
               <nav aria-label="The development">
                 <h3>The development</h3>
-                <a href="#vh-partners">Our partners</a>
-                <a href="#vh-developer">Developer</a>
-                <a href="#vh-enquiry">Enquire now</a>
+                <a href="#partners">Our partners</a>
+                <a href="#developer">Developer</a>
+                <a href="#enquiry">Enquire now</a>
               </nav>
             </div>
           </div>
@@ -60,8 +60,8 @@ export default function Footer() {
         <div className="vh-footer-frame" data-vh-reveal="80">
           <p>&copy; 2026 Prestige One Developments. All rights reserved.</p>
           <nav aria-label="Legal">
-            <a href="https://prestigeone.ae/terms-conditions" target="_blank" rel="noopener noreferrer">Terms &amp; conditions</a>
-            <a href="https://prestigeone.ae/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy policy</a>
+            <a href="https://prestigeone.ae/terms-conditions" target="_blank" rel="noopener noreferrer">Terms &amp; Conditions</a>
+            <a href="https://prestigeone.ae/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
           </nav>
         </div>
       </div>

@@ -3,7 +3,7 @@ import destinations from "../lib/destinations.json";
 
 export default function Location() {
   return (
-    <section className="vh-explorer" id="vh-location" tabIndex={-1} aria-labelledby="vh-location-title">
+    <section className="vh-explorer" id="location" tabIndex={-1} aria-labelledby="vh-location-title">
       <div className="vh-map" data-vh-reveal="fade" role="region" tabIndex={0} aria-label="Dubai road map. Drag or use arrow keys to pan. Select a destination to draw its route.">
         <div className="vh-world" aria-hidden="true">
           <img loading="lazy" decoding="async" data-vh-src="/location/dubai-map.webp" width="3840" height="3200" alt="" />
@@ -18,8 +18,8 @@ export default function Location() {
         <div className="vh-arrival" aria-hidden="true">
           <h3></h3>
           <div className="vh-numbers">
-            <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l4 2"/></svg><b className="vh-min"></b> min</span>
-            <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="6" r="2.5"/><path d="M7.5 18H18a3 3 0 1 0 0-6H6a3 3 0 1 1 0-6h10.5"/></svg><b className="vh-km"></b> km</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l4 2"/></svg>
+            <b className="vh-min"></b> min
           </div>
         </div>
         <div className="vh-map-tools">
@@ -47,14 +47,12 @@ export default function Location() {
       </div>
       <div className="vh-route-panel" data-vh-reveal="100">
         <div className="vh-route-copy">
-          <p className="vh-kicker">From Vista Hub · Majan</p>
-          <h2 id="vh-location-title"><RevealWords text="Well connected." /><br /><span className="vh-title-accent"><RevealWords text="In every direction." /></span></h2>
+          <h2 id="vh-location-title"><RevealWords text="Well connected," /><br /><span className="vh-title-accent"><RevealWords text="In every direction" /></span></h2>
           <nav className="vh-stops" aria-label="Choose destination">
             {destinations.map(stop => (
               <button key={stop.icon} type="button" aria-pressed="false">
                 <img data-vh-src={`/location/icons/${stop.icon}.webp`} loading="lazy" alt="" />
                 <span>{stop.name}</span>
-                <span className="vh-distance">{stop.km.toFixed(1)} km</span>
                 <strong>{stop.minutes} min</strong>
               </button>
             ))}

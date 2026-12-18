@@ -2,11 +2,11 @@ import RevealWords from "./RevealWords";
 
 export default function Amenities() {
   return (
-    <section className="vh-amenities" id="vh-amenities" tabIndex={-1} aria-labelledby="vh-amenities-title">
+    <section className="vh-amenities" id="amenities" tabIndex={-1} aria-labelledby="vh-amenities-title">
       <div className="vh-amenities-inner">
         <header className="vh-amenities-heading" data-vh-reveal="80">
           <p className="vh-amenities-eyebrow">The executive privileges</p>
-          <h2 id="vh-amenities-title"><RevealWords text="Work, Life" /><br /><span className="vh-title-accent"><RevealWords text="&amp; Everything In Between." /></span></h2>
+          <h2 id="vh-amenities-title"><RevealWords text="Work, Life" /><br /><span className="vh-title-accent"><RevealWords text="&amp; Everything In Between" /></span></h2>
           <p>Exclusive amenities curated for those who command influence and inspire progress.</p>
         </header>
         <div className="vh-motion" data-vh-reveal="150" role="region" aria-roledescription="carousel" aria-label="Vista Hub amenities" tabIndex={0}>

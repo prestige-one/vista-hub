@@ -29,10 +29,10 @@ function stops(sections: HTMLElement[]) {
 
 export function initSectionScroll(signal: AbortSignal) {
   const sections = Array.from(document.querySelectorAll<HTMLElement>(
-    ".vh-hero, .vh-standard, .vh-explorer"
+    ".vh-hero, .vh-standard, .vh-explorer, .vh-partners"
   ));
-  const map = sections.at(-1);
-  if (!map?.matches(".vh-explorer")) return;
+  const partners = sections.at(-1);
+  if (!partners?.matches(".vh-partners")) return;
 
   let tween: gsap.core.Tween | undefined;
   let lastWheel = -Infinity;
@@ -79,25 +79,29 @@ export function initSectionScroll(signal: AbortSignal) {
     const list = target.closest(".vh-stops");
     if (list && (direction > 0 ? list.scrollTop + list.clientHeight < list.scrollHeight - 1 : list.scrollTop > 1)) return;
 
-    // Keep a native gesture native even if trackpad inertia crosses back above the map.
+    // Do not switch to snapping midway through a trackpad gesture.
     if (nativeGesture) return;
-    const mapTop = map.getBoundingClientRect().top;
-    if (mapTop < -tolerance || (direction > 0 && mapTop <= tolerance)) {
+    const remaining = partners.getBoundingClientRect().top;
+    const pastPartners = remaining < -tolerance || (direction > 0 && remaining <= tolerance);
+    if (pastPartners) {
       nativeGesture = true;
       return;
     }
     if (direction < 0 && window.scrollY <= tolerance) return;
-
-    event.preventDefault();
-    delta += event.deltaMode === WheelEvent.DOM_DELTA_PIXEL ? event.deltaY : direction * wheelThreshold;
-    if (Math.abs(delta) < wheelThreshold) return;
 
     const points = stops(sections);
     // A hash link can leave the viewport at the section edge instead of the centred stop.
     const ordered = direction > 0 ? points : points.reverse();
     const destination = ordered.find(y => direction * (y - window.scrollY) > 100) ??
       ordered.find(y => direction * (y - window.scrollY) > tolerance);
-    if (destination === undefined) return;
+    if (destination === undefined) {
+      nativeGesture = true;
+      return;
+    }
+
+    event.preventDefault();
+    delta += event.deltaMode === WheelEvent.DOM_DELTA_PIXEL ? event.deltaY : direction * wheelThreshold;
+    if (Math.abs(delta) < wheelThreshold) return;
 
     consumed = true;
     document.documentElement.classList.add("vh-scrolling");

@@ -1,7 +1,7 @@
 .vh-amenities {
   background: linear-gradient(180deg, #061931, #123858 54%, #e1ecf6 54%, #f6faff 88%, #fff);
   color: white;
-  padding-bottom: 110px;
+  padding-block: 100px 110px;
 }
 .vh-amenities:focus-visible { outline-offset: -3px; }
 .vh-amenities-inner { width: min(1280px, 100% - 112px); margin-inline: auto; }
@@ -119,7 +119,6 @@
 .vh-motion-progress { height: 2px; flex: 1; background: #ffffff60; }
 .vh-motion-progress span { display: block; height: 100%; background: var(--vh-ice); transition: width .7s ease; }
 .vh-motion-navigation button:hover { color: var(--vh-ice); }
-.vh-motion button[aria-disabled="true"] { opacity: .8; }
 @keyframes vh-motion-arrive {
   0% { transform: translateX(calc(var(--vh-motion-direction) * 90%)) scaleX(1.15); filter: blur(16px); opacity: 0; }
   15% { opacity: 1; }

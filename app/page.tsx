@@ -2,6 +2,7 @@ import Hero from "../components/Hero";
 import Standard from "../components/Standard";
 import Location from "../components/Location";
 import Partners from "../components/Partners";
+import OfficeGallery from "../components/OfficeGallery";
 import Amenities from "../components/Amenities";
 import Developer from "../components/Developer";
 import Footer from "../components/Footer";
@@ -17,6 +18,7 @@ export default function Home() {
         <Standard />
         <Location />
         <Partners />
+        <OfficeGallery />
         <Amenities />
         <Developer />
       </main>

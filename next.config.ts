@@ -15,7 +15,7 @@ const config: NextConfig = {
         ]
       },
       {
-        source: "/:dir(hero|standard|location|assets|amenities|developer|partners|footer)/:file*",
+        source: "/:dir(hero|standard|location|assets|interiors|amenities|developer|partners|footer)/:file*",
         headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }]
       }
     ];

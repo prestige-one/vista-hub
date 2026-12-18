@@ -8,10 +8,10 @@ import { normalisePhone, interests, roles } from "../lib/enquiry";
 const defaultCountry = countries.find(([code]) => code === "AE")!;
 
 export default function EnquiryForm({ modal = false }: { modal?: boolean }) {
-  const formId = modal ? "vh-contact-enquiry" : "vh-enquiry";
+  const formId = modal ? "vh-contact-enquiry" : "enquiry";
   const phoneId = modal ? "vh-contact-phone" : "vh-phone";
   const Heading = modal ? "h3" : "h2";
-  const titleId = formId + "-title";
+  const titleId = modal ? "vh-contact-enquiry-title" : "vh-enquiry-title";
   const [country, setCountry] = useState(defaultCountry);
   const [status, setStatus] = useState("");
   const [state, setState] = useState<"idle" | "sending" | "sent">("idle");
@@ -58,7 +58,7 @@ export default function EnquiryForm({ modal = false }: { modal?: boolean }) {
 
   return (
     <form className="vh-form" data-vh-reveal={modal ? undefined : "150"} id={formId} action="/api/lead" method="post" onSubmit={submit} aria-busy={state === "sending"} aria-labelledby={titleId} tabIndex={-1}>
-      <Heading id={titleId}>Express your interest!</Heading>
+      <Heading id={titleId}>Express your interest</Heading>
       <p>Premium Grade A Corporate offices in Majan, Dubai.</p>
       <div className="vh-fields">
         <label>Full name
